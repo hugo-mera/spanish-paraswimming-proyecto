@@ -8,7 +8,6 @@
   <link rel="stylesheet" href="../css/main.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/nadadores.css">
-  <link rel="stylesheet" href="../css/solicitud.css">
 </head>
 <body>
   <header class="cabecera contenedor ancho">
@@ -30,10 +29,6 @@
         <label class="oculto" for="q">Buscar nadador</label>
         <input id="q" type="search" placeholder="Busca un nadador por nombre o apellidos" autocomplete="off">
       </form>
-      <p class="sol-aviso">
-        <button type="button" class="sol-boton" data-solicitud>¿No ves tu tiempo?</button>
-        Envíanos el enlace a los resultados oficiales y lo añadiremos.
-      </p>
       <p class="nota" id="nd-estado" aria-live="polite"></p>
       <ul class="lista" id="nd-lista"></ul>
       <button type="button" class="nd-mas" id="nd-mas" hidden></button>
@@ -63,10 +58,6 @@
             <select id="f-anio"><option value="" selected>Todos los años</option></select>
           </label>
         </div>
-        <p class="sol-aviso">
-          <button type="button" class="sol-boton" data-solicitud id="nd-solicitar">¿No ves tu tiempo?</button>
-          Envíanos el enlace a los resultados oficiales y lo añadiremos.
-        </p>
         <div id="nd-marcas" aria-live="polite"></div>
       </section>
     </article>
@@ -75,6 +66,5 @@
   <footer class="contenedor ancho">Datos obtenidos de los resultados publicados por B-Swim.</footer>
 
   <script src="../js/pages/nadadores.js"></script>
-  <script src="../js/components/solicitud.js"></script>
 </body>
 </html>

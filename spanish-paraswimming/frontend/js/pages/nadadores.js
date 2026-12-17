@@ -1,6 +1,6 @@
 /* Nadadores · lógica de la página (frontend/js/pages/nadadores.js)
  *
- * - Carga los resultados de GET /api/results (o de la variable global DATOS, para pruebas),
+ * - Carga los resultados de GET /api/results.json (o de la variable global DATOS, para pruebas),
  *   igual que rankings, y construye en el navegador la lista de nadadores.
  * - El nadador seleccionado va en la URL (?n=<clave>): la ficha se puede enlazar
  *   y el botón "atrás" del navegador vuelve a la búsqueda.
@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var URL_DATOS = '/api/results';
+  var URL_DATOS = '/api/results.json';
   var POR_PAGINA = 30;          // nadadores por tanda en la lista
   var N_COMPETICIONES = 3;      // últimas competiciones nacionales en la ficha
   var ORDEN_ESTILO = ['libre', 'espalda', 'braza', 'mariposa', 'estilos'];
@@ -295,16 +295,6 @@
 
     pintaCompeticiones(n);
     pintaClases(n);
-
-    // "¿No ves tu tiempo?": el formulario se abre con los datos de este nadador.
-    var sol = $('nd-solicitar');
-    if (sol) {
-      sol.dataset.nombre = n.nombre;
-      sol.dataset.sexo = n.sexo || '';
-      sol.dataset.anio = n.nacimiento ? (Number(n.nacimiento) > new Date().getFullYear() % 100 ? '19' : '20') + n.nacimiento : '';
-      sol.dataset.clase = n.clases.S || n.clases.SB || n.clases.SM || '';
-      sol.dataset.club = n.club || '';
-    }
 
     var sel = $('f-anio');
     while (sel.options.length > 1) sel.remove(1); // se conserva "Todos los años"

@@ -1,0 +1,10 @@
+// Publicación en Cloudflare: solo archivos estáticos (los genera "npm run build" en dist/).
+// La web no es una SPA (cada página es su propio .html), así que las rutas inexistentes dan 404.
+{
+  "name": "spanish-paraswimming",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

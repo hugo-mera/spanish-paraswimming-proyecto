@@ -1,9 +1,9 @@
 /* Competiciones · lógica de la página (frontend/js/pages/competiciones.js)
  *
- * - Lista: GET /api/competiciones (las de B-Swim, de la más reciente a la más antigua). Se filtra en el
+ * - Lista: GET /api/competiciones.json (las de B-Swim, de la más reciente a la más antigua). Se filtra en el
  *   navegador por texto, año y fechas. Los filtros van en la URL
  *   (?q=&anio=&desde=&hasta=): la búsqueda se puede enlazar y "atrás" la recupera.
- * - Detalle: ?id=<competición> -> GET /api/competiciones/<id>, con los resultados ya agrupados
+ * - Detalle: ?id=<competición> -> GET /api/competiciones/<id>.json, con los resultados ya agrupados
  *   prueba por prueba y ordenados en el servidor (posición, si no puntuación, si no tiempo).
  */
 (function () {
@@ -269,7 +269,7 @@
     $('cp-nombre').textContent = 'Cargando…';
     $('cp-datos').textContent = '';
     $('cp-pruebas').innerHTML = '';
-    pide('/api/competiciones/' + encodeURIComponent(id)).then(function (c) {
+    pide('/api/competiciones/' + encodeURIComponent(id) + '.json').then(function (c) {
       if (n !== peticion) return;
       estado.detalle = c;
       document.title = c.nombre + ' · Spanish Paraswimming';
@@ -329,7 +329,7 @@
     var conId = new URLSearchParams(location.search).has('id');
     if (conId) muestraSegunUrl();
 
-    pide('/api/competiciones').then(function (lista) {
+    pide('/api/competiciones.json').then(function (lista) {
       estado.comps = lista.map(function (c) {
         c.busqueda = sinTildes([c.nombre, c.sede].join(' '));
         return c;

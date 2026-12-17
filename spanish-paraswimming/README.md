@@ -36,11 +36,8 @@ tras 5 intentos fallidos el acceso se bloquea 15 minutos.
   guardan lo leído). Usan el Python de su `.venv` (o `python3` si no existe) y el mismo `tiempos.json` que la web.
   Se ejecuta uno cada vez y, mientras tanto, no se pueden guardar cambios manuales. B-Swim tiene el botón,
   pero aún no se puede lanzar desde aquí. Los comandos están fijos en `backend/src/scrapers.js`.
-- **Solicitudes**: los visitantes piden añadir un tiempo con "¿No ves tu tiempo?" (nadadores y rankings),
-  con el enlace a los resultados oficiales (solo crono electrónico). Se guardan en `datos/solicitudes.json`.
-  Al revisarla, el formulario sale relleno: se corrige si hace falta y se acepta (añade el tiempo con
-  `fuente: "solicitud"` y `url_resultados`) o se deniega con un motivo opcional. Avisa si el nadador ya tiene
-  ese tiempo. Límite: 5 solicitudes por hora y por IP y 500 pendientes como máximo.
+- **Solicitudes**: las que quedaron en `datos/solicitudes.json` se pueden seguir aceptando o denegando.
+  El formulario público "¿No ves tu tiempo?" se quitó al publicar la web como estática, así que no llegan nuevas.
 - **Añadir tiempo manual**: crea un resultado individual con `fuente: "manual"`.
 - **Fusionar**: bandeja de posibles duplicados de nadadores, clubs y competiciones (nombres parecidos; en nadadores,
   además, mismo sexo y año y sin coincidir en ninguna competición) y fusión a mano con un buscador. Nunca se fusiona
@@ -59,9 +56,20 @@ con el antes y el después, en `datos/cambios-admin.jsonl`: así se puede recupe
 No edites mientras se ejecuta un scraper desde la terminal: al terminar guardaría su copia y se perderían los
 cambios. Si lo lanzas desde el panel, la web ya bloquea las ediciones hasta que termine.
 
+## Publicar en Cloudflare
+La web publicada es estática: no tiene servidor, ni panel de administración, ni scrapers.
+`npm run build` (`backend/scripts/build.js`) copia el frontend público en `dist/` y guarda los datos de
+`datos/tiempos.json` como archivos en `dist/api/*.json`. `wrangler.jsonc` publica esa carpeta.
+
+- En Cloudflare: directorio raíz `spanish-paraswimming`, comando de build `npm run build` y
+  comando de deploy `npx wrangler deploy`.
+- Para actualizar los datos publicados: usa el panel en local (`npm start`), haz commit de `datos/` y
+  sube los cambios a GitHub. Cloudflare vuelve a generar la web solo.
+- Límite de Cloudflare: 25 MiB por archivo. `dist/api/results.json` ocupa unos 17,5 MB.
+
 ## Estructura
 - `frontend/`: `css/main.css` (colores), `js/api.js`, `js/components/`, `js/pages/` (un archivo por página).
 - `backend/src/`: `server.js` (API), `data.js` (acceso a datos; aquí entrará la base de datos),
   `auth.js` (acceso al panel), `admin.js` (API del panel), `entradas.js` (validación de entradas),
-  `scrapers.js` (ejecución de los scrapers desde el panel), `solicitudes.js` ("¿No ves tu tiempo?") y
+  `scrapers.js` (ejecución de los scrapers desde el panel), `solicitudes.js` (revisión de solicitudes antiguas) y
   `competiciones.js` (lista y resultados prueba por prueba).

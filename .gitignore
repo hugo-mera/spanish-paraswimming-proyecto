@@ -1,0 +1,13 @@
+# Dependencias y entornos
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Web generada (npm run build) y caché de Wrangler
+dist/
+.wrangler/
+
+# Copias de seguridad de los datos y archivos sueltos
+spanish-paraswimming/datos/tiempos.antes-*.json
+*.zip

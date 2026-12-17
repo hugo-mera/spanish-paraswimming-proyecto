@@ -1,6 +1,6 @@
 /* Rankings · lógica de la página (frontend/js/pages/rankings.js)
  *
- * - Carga los resultados de GET /api/results (o de la variable global DATOS, para pruebas).
+ * - Carga los resultados de GET /api/results.json (o de la variable global DATOS, para pruebas).
  * - Todo el mapeo de nombres de campo del JSON está en `normalizar()`: si el
  *   scraper usa otros nombres, solo hay que tocar los alias de ese bloque.
  * - La lógica (filtrado, agrupación, orden) está separada del DOM: si más adelante
@@ -10,7 +10,7 @@
   'use strict';
 
   var POR_PAGINA = 25;
-  var URL_DATOS = '/api/results';
+  var URL_DATOS = '/api/results.json';
   // Prueba seleccionada al abrir la página (y al pulsar "Limpiar"), para no
   // pintar cientos de grupos. Si no hay tiempos de esa prueba, se muestran todas.
   var PRUEBA_DEFECTO = '50 m libre';

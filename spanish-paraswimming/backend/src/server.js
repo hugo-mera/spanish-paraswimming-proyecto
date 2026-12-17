@@ -4,7 +4,6 @@ import admin from './admin.js';
 import { detalleCompeticion, listaCompeticiones } from './competiciones.js';
 import { brutos, datos } from './data.js';
 import { perfilesPublicos } from './perfiles.js';
-import { rutasPublicas as solicitudes } from './solicitudes.js';
 
 const app = express();
 const PUERTO = process.env.PORT ?? 3000;
@@ -20,9 +19,13 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use('/api/admin', admin);
-app.use('/api/solicitudes', solicitudes); // "¿No ves tu tiempo?" (público)
+// Las páginas piden /api/<ruta>.json, igual que en la web estática publicada (npm run build).
+app.use('/api', (req, _res, next) => {
+  if (req.method === 'GET' && !req.path.startsWith('/admin/')) req.url = req.url.replace(/\.json(?=\?|$)/, '');
+  next();
+});
 
+app.use('/api/admin', admin);
 app.get('/api/summary', (_req, res) => res.json(datos().totales));
 
 app.get('/api/competitions', (req, res) => {
