@@ -1,0 +1,104 @@
+/* Competiciones · estilos propios de la página.
+   Colores y medidas: variables de main.css. Cabecera, pie y listas (.fila): components.css. */
+
+.cp-main { padding-block: 40px 24px; }
+.cp-main h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+.cp-sub { color: var(--suave); margin: 8px 0 32px; }
+
+/* Filtros (lista) y herramientas (detalle): mismo aspecto que en rankings */
+.cp-filtros, .cp-herramientas {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px; align-items: end;
+  padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--linea);
+}
+.cp-filtros .cp-texto { grid-column: 1 / -1; }
+.cp-herramientas { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-bottom: 40px; }
+.cp-filtros label, .cp-herramientas label {
+  display: flex; flex-direction: column; gap: 6px;
+  font-size: .75rem; color: var(--suave); text-transform: uppercase; letter-spacing: .06em;
+}
+.cp-main select, .cp-main input {
+  font: inherit; font-size: .95rem; text-transform: none; letter-spacing: 0; min-width: 0;
+  color: var(--texto); background: var(--superficie);
+  border: 1px solid var(--linea); border-radius: var(--radio); padding: 10px 12px;
+}
+.cp-main .cp-texto input { padding: 14px 16px; }
+.cp-main select:focus, .cp-main input:focus { border-color: var(--amarillo); outline: none; }
+.cp-main input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(.7); cursor: pointer; }
+
+.cp-btn-sec, .cp-mas {
+  font: inherit; font-size: .9rem; cursor: pointer; background: transparent;
+  border: 1px solid var(--linea); border-radius: var(--radio); padding: 10px 14px;
+}
+.cp-btn-sec { color: var(--texto); }
+.cp-btn-sec:hover { border-color: var(--rojo); }
+.cp-mas { color: var(--amarillo); margin-top: 16px; }
+.cp-mas:hover { border-color: var(--amarillo); }
+
+.cp-nota { color: var(--suave); font-size: .85rem; min-height: 1.5em; }
+
+/* Lista: cada fila es un enlace al detalle */
+#cp-lista .fila:hover strong, #cp-lista .fila:focus-visible strong { color: var(--amarillo); }
+#cp-lista .etiqueta { white-space: nowrap; }
+
+/* Detalle */
+.cp-volver { display: inline-block; color: var(--suave); font-size: .9rem; margin-bottom: 16px; }
+.cp-volver:hover { color: var(--texto); }
+#cp-detalle .cp-sub { margin-bottom: 24px; }
+
+/* Pruebas */
+.cp-prueba { margin-bottom: 48px; }
+.cp-prueba-titulo {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 8px;
+  font-size: 1.1rem; border-left: 3px solid var(--rojo); padding-left: 10px;
+}
+.cp-prueba-titulo small { color: var(--suave); font-weight: 400; font-size: .8rem; }
+.cp-bloque {
+  font-size: .75rem; font-weight: 500; color: var(--suave);
+  text-transform: uppercase; letter-spacing: .06em; margin-block: 20px 0;
+}
+
+/* Tabla: solo líneas horizontales, como en rankings */
+.cp-tabla-wrap { overflow-x: auto; }
+.cp-tabla { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .92rem; table-layout: fixed; }
+.cp-c-pos { width: 3rem; }
+.cp-c-clase, .cp-c-anio, .cp-c-puntos { width: 5rem; }
+.cp-c-tiempo { width: 6.5rem; }
+.cp-c-club { width: 24%; }
+.cp-tabla th, .cp-tabla td {
+  padding: 12px 12px 12px 0; text-align: left; white-space: nowrap; vertical-align: top;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.cp-tabla th:last-child, .cp-tabla td:last-child { padding-right: 0; }
+.cp-tabla thead th {
+  color: var(--suave); font-weight: 500; font-size: .72rem;
+  text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--linea);
+}
+.cp-tabla tbody td { border-bottom: 1px solid var(--linea); }
+.cp-tabla tbody tr:hover { background: var(--superficie); }
+
+.cp-pos { width: 2.5rem; color: var(--suave); font-variant-numeric: tabular-nums; }
+.cp-pos.cp-podio { color: var(--amarillo); font-weight: 700; }
+.cp-tabla td.cp-nadador { white-space: normal; }
+.cp-relevistas { display: block; color: var(--suave); font-size: .78rem; white-space: normal; margin-top: 2px; }
+.cp-record {
+  font-size: .68rem; font-weight: 700; color: var(--rojo); letter-spacing: .04em;
+  border: 1px solid var(--rojo); border-radius: 4px; padding: 0 4px; vertical-align: 1px;
+}
+.cp-tiempo { color: var(--amarillo); font-weight: 700; font-variant-numeric: tabular-nums; }
+.cp-puntos { color: var(--texto); font-variant-numeric: tabular-nums; }
+.cp-estado { color: var(--rojo); font-size: .8rem; font-weight: 600; letter-spacing: .04em; }
+.cp-sin-marca .cp-nadador { color: var(--suave); }
+.cp-sec { color: var(--suave); }
+
+/* Mensajes */
+.cp-vacio, .cp-error { display: block; padding-block: 24px; color: var(--suave); border-top: 1px solid var(--linea); }
+.cp-error { border-top-color: var(--rojo); color: var(--texto); }
+.cp-error code { color: var(--amarillo); }
+
+@media (max-width: 640px) {
+  .cp-herramientas { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .cp-main { padding-block: 24px; }
+}

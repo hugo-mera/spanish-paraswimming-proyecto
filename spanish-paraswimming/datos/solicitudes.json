@@ -1,0 +1,5 @@
+{
+"solicitudes": [
+{"id":"7d5ff18540dae276","recibida":"2026-12-16T11:17:51.350Z","estado":"denegada","datos":{"nombre":"Pepe de Paxaro","sexo":"M","anio_nacimiento":"2004","club":"","clase":"S10","distancia":"50","estilo":"espalda","piscina_m":"50","tiempo":"33.21","estado":"OK","fecha_prueba":"2026-12-04","competicion":"","competicion_nombre":"Axa","sede":"","categoria":"","posicion":"","puntos":""},"url":"https://uvigo.es/","contacto":"","comentario":"","motivo":"tiempo falso","revisada":"2026-12-16T11:18:15.589Z"}
+]
+}

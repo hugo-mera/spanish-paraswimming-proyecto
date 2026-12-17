@@ -1,0 +1,36 @@
+.cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-block: 20px; }
+.marca { font-weight: 700; letter-spacing: -0.01em; }
+.marca span { color: var(--amarillo); margin-left: .25em; }
+nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: .9rem; }
+nav a[aria-current] { border-bottom: 2px solid var(--rojo); }
+nav span { color: var(--suave); opacity: .6; cursor: default; }
+
+.portada { padding-block: 64px 40px; }
+h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.05; letter-spacing: -0.03em; }
+h1 em { font-style: normal; color: var(--rojo); }
+.portada > p { color: var(--suave); margin-top: 12px; }
+
+.cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 56px; }
+.cifras div { border-top: 2px solid var(--linea); padding-top: 12px; }
+.cifras dt { color: var(--suave); font-size: .8rem; }
+.cifras dd { color: var(--amarillo); font-size: clamp(1.6rem, 6vw, 2.4rem); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+h2 { font-size: 1.1rem; margin-bottom: 8px; }
+.lista { list-style: none; }
+.fila { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--linea); }
+.fila strong { display: block; font-weight: 600; }
+.fila small { color: var(--suave); }
+.etiqueta { flex-shrink: 0; font-size: .8rem; color: var(--amarillo); text-align: right; font-variant-numeric: tabular-nums; }
+
+footer { padding-block: 40px 24px; color: var(--suave); font-size: .8rem; }
+/* Acceso al panel de administración: discreto a propósito. */
+.acceso-admin { float: right; font-size: .72rem; opacity: .35; }
+.acceso-admin:hover, .acceso-admin:focus-visible { opacity: 1; color: var(--amarillo); }
+
+@media (max-width: 480px) {
+  .portada { padding-block: 32px; }
+  nav { gap: 14px; }
+}
+
+/* Filas que son enlaces (p. ej. últimas competiciones en la portada) */
+a.fila:hover strong, a.fila:focus-visible strong { color: var(--amarillo); }

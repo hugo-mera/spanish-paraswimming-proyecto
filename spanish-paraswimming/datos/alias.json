@@ -1,0 +1,223 @@
+{
+ "nadadores": [
+  {
+   "clave": "01 cd fusion huerta luis poza",
+   "de": "Luis, HUERTA POZA 01 CD Fusion",
+   "a": "Luis, HUERTA POZA",
+   "fecha": "2026-12-16T13:27:19.676Z"
+  },
+  {
+   "clave": "arana carcamo javier",
+   "de": "Javier, CÁRCAMO ARANA",
+   "a": "Francisco javier, CARCAMO ARANA",
+   "fecha": "2026-12-16T13:36:49.009Z"
+  },
+  {
+   "clave": "assenkkaj belahsen imran",
+   "de": "Imran, BELAHSEN ASSENKKAJ",
+   "a": "Imran, BELAHSEN ASSEKKAJ",
+   "fecha": "2026-12-16T13:37:02.495Z"
+  },
+  {
+   "clave": "gil guimarey naia",
+   "de": "Naia, GUIMAREY GIL",
+   "a": "Nahia, GUIMAREY GIL",
+   "fecha": "2026-12-16T13:37:09.642Z"
+  },
+  {
+   "clave": "cruz de flores isabel la",
+   "de": "Isabel, DE LA CRUZ FLORES",
+   "a": "Isabel shihuaying, DE LA CRUZ FLORES",
+   "fecha": "2026-12-16T13:37:25.937Z"
+  },
+  {
+   "clave": "ryabov sergey",
+   "de": "Sergey, RYABOV",
+   "a": "Sergey, RYABON",
+   "fecha": "2026-12-16T13:37:30.022Z"
+  },
+  {
+   "clave": "marcos rodriguez",
+   "de": "Marcos, RODRIGUEZ",
+   "a": "Marcos, RODRIGUEZ RAMON",
+   "fecha": "2026-12-16T13:37:35.221Z"
+  },
+  {
+   "clave": "birsanu denis iulian",
+   "de": "IULIAN BIRSANU, Denis",
+   "a": "Denis Iuian, BIRSANU",
+   "fecha": "2026-12-16T13:39:10.026Z"
+  },
+  {
+   "clave": "birsanu denis julian",
+   "de": "Denis Julian, BIRSANU",
+   "a": "Denis Iuian, BIRSANU",
+   "fecha": "2026-12-16T13:39:17.453Z"
+  },
+  {
+   "clave": "aguilera ainoa campops",
+   "de": "Ainoa, AGUILERA CAMPOPS",
+   "a": "Ainoa, AGUILERA CAMPOS",
+   "fecha": "2026-12-16T13:39:27.541Z"
+  },
+  {
+   "clave": "busqueta mar",
+   "de": "Mar, BUSQUETA",
+   "a": "Mar, BUSQUETA GARCIA",
+   "fecha": "2026-12-16T13:39:36.143Z"
+  },
+  {
+   "clave": "elizabeth mallero",
+   "de": "Elizabeth, MALLERO",
+   "a": "Elizabeth, MALLERO RAMÓN",
+   "fecha": "2026-12-16T13:39:39.899Z"
+  },
+  {
+   "clave": "elisabeth mallero ramon",
+   "de": "Elisabeth, MALLERO RAMON",
+   "a": "Elizabeth, MALLERO RAMÓN",
+   "fecha": "2026-12-16T13:39:43.742Z"
+  },
+  {
+   "clave": "ariadna balmes freixes",
+   "de": "Ariadna, BALMES FREIXES",
+   "a": "Ariadna, BALMES FEIXES",
+   "fecha": "2026-12-16T13:39:53.497Z"
+  },
+  {
+   "clave": "alba calleja",
+   "de": "Alba, CALLEJA",
+   "a": "Alba, CALLEJA VARGAS",
+   "fecha": "2026-12-16T13:39:56.603Z"
+  },
+  {
+   "clave": "fernando martin",
+   "de": "Fernando, MARTIN",
+   "a": "Fernando, MARTIN MOLINA",
+   "fecha": "2026-12-16T13:40:02.047Z"
+  },
+  {
+   "clave": "martin prietro rebeca",
+   "de": "Rebeca, PRIETRO MARTÍN",
+   "a": "PRIETO MARTÍN, Rebeca",
+   "fecha": "2026-12-16T13:40:10.209Z"
+  },
+  {
+   "clave": "guillermo leitterman panero",
+   "de": "Guillermo LEITTERMAN PANERO",
+   "a": "Guillermo Luis, LEITTERMAN PANERO",
+   "fecha": "2026-12-16T13:40:15.219Z"
+  },
+  {
+   "clave": "elsa montero remedio",
+   "de": "REMEDIO MONTERO, Elsa",
+   "a": "Elsa, REMEDIOS MONTERO",
+   "fecha": "2026-12-16T13:40:25.062Z"
+  },
+  {
+   "clave": "alzate stefano vizzi",
+   "de": "ALZATE VIZZI, Stefano",
+   "a": "Stefano Francisco ALZATE VIZZI",
+   "fecha": "2026-12-16T13:40:34.698Z"
+  },
+  {
+   "clave": "adrian hernandez santana",
+   "de": "Adrian, SANTANA HERNANDEZ",
+   "a": "Adrián Manuel, SANTANA HERNÁNDEZ",
+   "fecha": "2026-12-16T13:40:40.507Z"
+  },
+  {
+   "clave": "cardona cortes jose maria",
+   "de": "CARDONA CORTES, Maria Jose",
+   "a": "Maria Jose, CARDONA CORTEZ",
+   "fecha": "2026-12-16T13:40:44.918Z"
+  },
+  {
+   "clave": "alvarez ivan perez",
+   "de": "Ivan, PEREZ ALVAREZ",
+   "a": "Iván Carlo, PÉREZ ÁLVAREZ",
+   "fecha": "2026-12-16T13:40:53.507Z"
+  },
+  {
+   "clave": "delgago gil ignacio",
+   "de": "GIL DELGAGO, Ignacio",
+   "a": "Ignacio, GIL DELGADO",
+   "fecha": "2026-12-16T13:41:04.606Z"
+  },
+  {
+   "clave": "delgado gil ingnacio",
+   "de": "GIL DELGADO, Ingnacio",
+   "a": "Ignacio, GIL DELGADO",
+   "fecha": "2026-12-16T13:41:07.600Z"
+  },
+  {
+   "clave": "cerda elena",
+   "de": "Elena, CERDÁ",
+   "a": "Elena, CERDÁ MONTERO",
+   "fecha": "2026-12-16T13:41:10.717Z"
+  },
+  {
+   "clave": "francisco pinto salazar",
+   "de": "SALAZAR PINTO, Francisco",
+   "a": "Francisco Antonio, SALAZAR PINTO",
+   "fecha": "2026-12-16T13:41:13.203Z"
+  },
+  {
+   "clave": "arena ruben sepulveda",
+   "de": "SEPULVEDA ARENA, Ruben",
+   "a": "SEPULVEDA ARENAS, Rubén",
+   "fecha": "2026-12-16T13:41:19.851Z"
+  },
+  {
+   "clave": "alba blas de jimenez",
+   "de": "Alba, DE BLAS JIMENEZ",
+   "a": "DE BLAS GIMENEZ, Alba",
+   "fecha": "2026-12-16T13:41:25.809Z"
+  },
+  {
+   "clave": "axel meza saldrarriaga saul",
+   "de": "Axel saul MEZA SALDRARRIAGA",
+   "a": "Axel Saul, MEZA SALDARRIAGA",
+   "fecha": "2026-12-16T13:41:31.139Z"
+  },
+  {
+   "clave": "anastassia mykhailiuk",
+   "de": "Anastassia, MYKHAILIUK",
+   "a": "Anastasiia, MYKHAILIUK",
+   "fecha": "2026-12-16T13:41:40.499Z"
+  },
+  {
+   "clave": "anastasiia mikhailiuk",
+   "de": "Anastasiia MIKHAILIUK",
+   "a": "Anastasiia, MYKHAILIUK",
+   "fecha": "2026-12-16T13:41:43.927Z"
+  },
+  {
+   "clave": "palomino raul",
+   "de": "PALOMINO, Raúl",
+   "a": "Raul, PALOMINO DELGADO",
+   "fecha": "2026-12-16T13:41:48.498Z"
+  },
+  {
+   "clave": "escribano garcia prats",
+   "de": "., GARCÍA ESCRIBANO PRATS",
+   "a": "Carmen maria, GARCIA ESCRIBANO PRATS",
+   "fecha": "2026-12-16T13:41:57.700Z"
+  },
+  {
+   "clave": "joaquin jose revilla rojas",
+   "de": "José Joaquín, ROJAS REVILLA",
+   "a": "Jose Joaquin, ROJAS RIVILLA",
+   "fecha": "2026-12-16T13:42:02.594Z"
+  },
+  {
+   "clave": "celaya nekane pujol",
+   "de": "Nekane, CELAYA PUJOL",
+   "a": "Nekane Eunate, CELAYA PUJOL",
+   "fecha": "2026-12-16T13:42:05.597Z"
+  }
+ ],
+ "clubs": [],
+ "competiciones": [],
+ "descartes": []
+}

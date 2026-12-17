@@ -1,0 +1,71 @@
+/* Rankings · estilos propios de la página.
+   Colores y medidas: variables de main.css. Cabecera y pie: components.css. */
+
+.rk-main { padding-block: 40px 24px; }
+.rk-main h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+.rk-sub { color: var(--suave); margin: 8px 0 32px; }
+
+/* Filtros */
+.rk-filtros {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px; align-items: end;
+  padding-bottom: 24px; margin-bottom: 40px; border-bottom: 1px solid var(--linea);
+}
+.rk-filtros label {
+  display: flex; flex-direction: column; gap: 6px;
+  font-size: .75rem; color: var(--suave); text-transform: uppercase; letter-spacing: .06em;
+}
+.rk-filtros select {
+  font: inherit; font-size: .95rem; text-transform: none; letter-spacing: 0;
+  color: var(--texto); background: var(--superficie);
+  border: 1px solid var(--linea); border-radius: var(--radio); padding: 10px 12px;
+}
+.rk-filtros select:focus { border-color: var(--amarillo); outline: none; }
+.rk-filtros .rk-check {
+  flex-direction: row; align-items: center; gap: 8px; padding-block: 10px;
+  font-size: .9rem; text-transform: none; letter-spacing: 0;
+}
+.rk-check input { accent-color: var(--amarillo); }
+
+/* Botones secundarios */
+.rk-btn-sec, .rk-mas {
+  font: inherit; font-size: .9rem; cursor: pointer; background: transparent;
+  border: 1px solid var(--linea); border-radius: var(--radio); padding: 10px 14px;
+}
+.rk-btn-sec { color: var(--texto); }
+.rk-btn-sec:hover { border-color: var(--rojo); }
+.rk-mas { color: var(--amarillo); margin-top: 12px; }
+.rk-mas:hover { border-color: var(--amarillo); }
+
+/* Grupos (clase · sexo) */
+.rk-grupo { margin-bottom: 48px; }
+.rk-grupo-titulo {
+  display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px;
+  font-size: 1.1rem; border-left: 3px solid var(--rojo); padding-left: 10px;
+}
+.rk-grupo-titulo small { color: var(--suave); font-weight: 400; font-size: .8rem; }
+
+/* Tabla: solo líneas horizontales, como las listas de home */
+.rk-tabla-wrap { overflow-x: auto; }
+.rk-tabla { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.rk-tabla th, .rk-tabla td { padding: 12px 12px 12px 0; text-align: left; white-space: nowrap; }
+.rk-tabla th:last-child, .rk-tabla td:last-child { padding-right: 0; }
+.rk-tabla thead th {
+  color: var(--suave); font-weight: 500; font-size: .72rem;
+  text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--linea);
+}
+.rk-tabla tbody td { border-bottom: 1px solid var(--linea); }
+.rk-tabla tbody tr:hover { background: var(--superficie); }
+.rk-pos { width: 2.5rem; color: var(--suave); font-variant-numeric: tabular-nums; }
+.rk-tabla tbody tr:nth-child(-n+3) .rk-pos { color: var(--amarillo); font-weight: 700; }
+.rk-tiempo { color: var(--amarillo); font-weight: 700; font-variant-numeric: tabular-nums; }
+.rk-sec { color: var(--suave); }
+
+/* Mensajes */
+.rk-vacio, .rk-error { padding-block: 24px; color: var(--suave); border-top: 1px solid var(--linea); }
+.rk-error { border-top-color: var(--rojo); color: var(--texto); }
+.rk-error code { color: var(--amarillo); }
+
+@media (max-width: 480px) {
+  .rk-main { padding-block: 24px; }
+}

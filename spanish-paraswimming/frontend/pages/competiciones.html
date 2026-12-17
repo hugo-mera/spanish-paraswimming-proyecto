@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Competiciones · Spanish Paraswimming</title>
+  <meta name="description" content="Competiciones de natación paralímpica y sus resultados prueba por prueba.">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/competiciones.css">
+</head>
+<body>
+  <header class="cabecera contenedor ancho">
+    <a class="marca" href="../">Spanish<span>Paraswimming</span></a>
+    <nav aria-label="Principal">
+      <a href="../">Inicio</a>
+      <a href="competiciones.html" aria-current="page">Competiciones</a>
+      <a href="nadadores.html">Nadadores</a>
+      <a href="rankings.html">Rankings</a>
+    </nav>
+  </header>
+
+  <main class="cp-main contenedor ancho">
+    <!-- Lista: visible mientras no hay competición seleccionada -->
+    <section id="cp-lista-vista">
+      <h1>Competiciones</h1>
+      <p class="cp-sub" id="cp-resumen">Cargando datos…</p>
+
+      <form class="cp-filtros" id="cp-filtros" role="search" autocomplete="off">
+        <label class="cp-texto">Buscar
+          <input id="f-q" type="search" placeholder="Nombre o sede de la competición">
+        </label>
+        <label>Año
+          <select id="f-anio"><option value="">Todos</option></select>
+        </label>
+        <label>Desde
+          <input id="f-desde" type="date">
+        </label>
+        <label>Hasta
+          <input id="f-hasta" type="date">
+        </label>
+        <button type="reset" class="cp-btn-sec">Limpiar</button>
+      </form>
+
+      <p class="cp-nota" id="cp-estado" aria-live="polite"></p>
+      <ul class="lista" id="cp-lista"></ul>
+      <button type="button" class="cp-mas" id="cp-mas" hidden></button>
+    </section>
+
+    <!-- Detalle de la competición seleccionada -->
+    <article id="cp-detalle" hidden>
+      <a class="cp-volver" href="competiciones.html" id="cp-volver">← Todas las competiciones</a>
+      <h1 id="cp-nombre"></h1>
+      <p class="cp-sub" id="cp-datos"></p>
+
+      <div class="cp-herramientas">
+        <label>Prueba
+          <select id="f-prueba"><option value="">Todas las pruebas</option></select>
+        </label>
+        <label class="cp-texto">Nadador o club
+          <input id="f-nadador" type="search" placeholder="Filtra los resultados" autocomplete="off">
+        </label>
+      </div>
+
+      <div id="cp-pruebas" aria-live="polite"></div>
+    </article>
+  </main>
+
+  <footer class="contenedor ancho">Datos obtenidos de los resultados publicados por B-Swim.</footer>
+
+  <script src="../js/pages/competiciones.js"></script>
+</body>
+</html>

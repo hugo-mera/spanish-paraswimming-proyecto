@@ -1,0 +1,67 @@
+# Spanish Paraswimming
+
+Necesita Node.js 20 o superior.
+
+    npm install
+    npm start
+
+Abre http://localhost:3000
+
+## Datos
+La web lee `datos/tiempos.json`, que es el archivo que escribe el scraper (`../bswim-scraper`).
+Si existe la variable de entorno `DATOS`, lee esa ruta en su lugar (el scraper también la respeta).
+
+Para actualizar: ejecuta el scraper. Solo añade las competiciones nuevas a `datos/tiempos.json`
+(no hace falta conservar los PDF anteriores). La web recoge los cambios sin reiniciar: basta con recargar la página.
+
+## Competiciones
+`pages/competiciones.html`: competiciones de B-Swim (las de `competiciones` en `tiempos.json`) de la más reciente
+a la más antigua, con buscador (nombre o sede), año e intervalo de fechas. Los filtros van en la URL y cada
+competición se abre con `?id=`. Los tiempos sueltos de WPS y MyParaSwim no aparecen en esta página.
+
+Cada prueba (`doc` + `num_prueba`) se ordena por posición; si no hay, por puntos (de mayor a menor) y si tampoco,
+por tiempo. Los DSQ, BAJA, etc. van al final. Cuando la posición vuelve a empezar dentro de una prueba
+(por edades, sexo…), se muestra como otra clasificación.
+
+El cálculo está en `backend/src/competiciones.js` (API: `/api/competiciones` y `/api/competiciones/:id`).
+
+## Panel de administración
+Enlace discreto al pie de la portada (`pages/admin.html`). Usuario estático `admin`; la contraseña solo
+se guarda como hash scrypt en `backend/src/auth.js`. Para cambiarla: `npm run hash-password -- 'nueva'`
+y pega el resultado en `HASH_PASSWORD`. Sesión de 2 h (cookie HttpOnly, se pierde al reiniciar el servidor);
+tras 5 intentos fallidos el acceso se bloquea 15 minutos.
+
+- **Importar tiempos** (pestaña inicial): ejecuta los scrapers de WPS y MyParaSwim (`--update` o `--historico`,
+  con la opción de simular) y muestra su salida en directo, con un botón para detenerlos (equivale a Ctrl+C:
+  guardan lo leído). Usan el Python de su `.venv` (o `python3` si no existe) y el mismo `tiempos.json` que la web.
+  Se ejecuta uno cada vez y, mientras tanto, no se pueden guardar cambios manuales. B-Swim tiene el botón,
+  pero aún no se puede lanzar desde aquí. Los comandos están fijos en `backend/src/scrapers.js`.
+- **Solicitudes**: los visitantes piden añadir un tiempo con "¿No ves tu tiempo?" (nadadores y rankings),
+  con el enlace a los resultados oficiales (solo crono electrónico). Se guardan en `datos/solicitudes.json`.
+  Al revisarla, el formulario sale relleno: se corrige si hace falta y se acepta (añade el tiempo con
+  `fuente: "solicitud"` y `url_resultados`) o se deniega con un motivo opcional. Avisa si el nadador ya tiene
+  ese tiempo. Límite: 5 solicitudes por hora y por IP y 500 pendientes como máximo.
+- **Añadir tiempo manual**: crea un resultado individual con `fuente: "manual"`.
+- **Fusionar**: bandeja de posibles duplicados de nadadores, clubs y competiciones (nombres parecidos; en nadadores,
+  además, mismo sexo y año y sin coincidir en ninguna competición) y fusión a mano con un buscador. Nunca se fusiona
+  nada automáticamente. Cada resultado cambiado guarda su valor anterior (`nombre_original`, `club_original`,
+  `competicion_original`) y el alias queda en `datos/alias.json`, que los tres scrapers aplican a lo que importen
+  después (`../comun/alias.py`). "No son el mismo" guarda el par para no volver a proponerlo.
+- **Competiciones**: edita nombre, fecha, sede y piscina (p. ej. una competición sin piscina no sale en los rankings
+  al filtrar por 25 o 50 m). Si cambia el nombre, se guarda un alias para que B-Swim use el nuevo.
+- **Perfiles**: nacionalidad (código de 3 letras) e historial de clases de cada nadador, en `datos/perfiles.json`.
+  Los resultados no cambian (cada uno conserva la clase con la que se nadó): el historial se ve en la ficha y la
+  nacionalidad alimenta el filtro de rankings (sin indicar = española).
+- **Editar entrada**: busca un nadador, elige una de sus entradas y modifícala o elimínala.
+
+Cada cambio se escribe en `tiempos.json` (mismo formato y escritura atómica que los scrapers) y se anota,
+con el antes y el después, en `datos/cambios-admin.jsonl`: así se puede recuperar lo editado o eliminado.
+No edites mientras se ejecuta un scraper desde la terminal: al terminar guardaría su copia y se perderían los
+cambios. Si lo lanzas desde el panel, la web ya bloquea las ediciones hasta que termine.
+
+## Estructura
+- `frontend/`: `css/main.css` (colores), `js/api.js`, `js/components/`, `js/pages/` (un archivo por página).
+- `backend/src/`: `server.js` (API), `data.js` (acceso a datos; aquí entrará la base de datos),
+  `auth.js` (acceso al panel), `admin.js` (API del panel), `entradas.js` (validación de entradas),
+  `scrapers.js` (ejecución de los scrapers desde el panel), `solicitudes.js` ("¿No ves tu tiempo?") y
+  `competiciones.js` (lista y resultados prueba por prueba).

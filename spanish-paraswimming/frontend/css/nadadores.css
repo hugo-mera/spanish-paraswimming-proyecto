@@ -1,0 +1,90 @@
+/* Nadadores · estilos propios de la página.
+   Colores y medidas: variables de main.css. Cabecera, pie y listas (.fila): components.css. */
+
+.nd-main { padding-block: 40px 24px; }
+.nd-main h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+.nd-sub { color: var(--suave); margin: 8px 0 32px; }
+
+/* Buscador (antes en la portada) */
+.buscador input {
+  width: 100%; padding: 16px 18px; font: inherit; color: var(--texto);
+  background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio);
+}
+.buscador input:focus { border-color: var(--amarillo); outline: none; }
+.nota { color: var(--suave); font-size: .85rem; min-height: 1.5em; margin-top: 8px; }
+
+/* Lista de nadadores: cada fila es un botón */
+#nd-lista .fila { cursor: pointer; }
+#nd-lista .fila:hover strong, #nd-lista .fila:focus-visible strong { color: var(--amarillo); }
+
+.nd-mas {
+  font: inherit; font-size: .9rem; cursor: pointer; background: transparent; color: var(--amarillo);
+  border: 1px solid var(--linea); border-radius: var(--radio); padding: 10px 14px; margin-top: 16px;
+}
+.nd-mas:hover { border-color: var(--amarillo); }
+
+/* Ficha */
+.nd-volver { display: inline-block; color: var(--suave); font-size: .9rem; margin-bottom: 16px; }
+.nd-volver:hover { color: var(--texto); }
+
+.nd-titulo {
+  font-size: 1.1rem; margin-bottom: 8px;
+  border-left: 3px solid var(--rojo); padding-left: 10px;
+}
+
+/* Fila superior: competiciones (izquierda) + clases (derecha) */
+.nd-arriba {
+  display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px;
+  padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--linea);
+}
+
+/* Clases deportivas */
+.nd-clases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.nd-clases div { border-top: 2px solid var(--linea); padding-top: 12px; }
+.nd-clases dt { color: var(--suave); font-size: .75rem; }
+.nd-clases dd { color: var(--amarillo); font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; }
+.nd-clases dd.nd-sin { color: var(--suave); opacity: .6; }
+.nd-clases .nd-antes { grid-column: 1 / -1; border-top: 0; padding-top: 0; color: var(--suave); font-size: .8rem; }
+
+/* Mejores marcas */
+.nd-marcas-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 16px; }
+.nd-filtro {
+  display: flex; flex-direction: column; gap: 6px;
+  font-size: .75rem; color: var(--suave); text-transform: uppercase; letter-spacing: .06em;
+}
+.nd-filtro select {
+  font: inherit; font-size: .95rem; text-transform: none; letter-spacing: 0; min-width: 170px;
+  color: var(--texto); background: var(--superficie);
+  border: 1px solid var(--linea); border-radius: var(--radio); padding: 10px 12px;
+}
+.nd-filtro select:focus { border-color: var(--amarillo); outline: none; }
+
+.nd-piscina { margin-bottom: 40px; }
+.nd-piscina h3 { font-size: .75rem; font-weight: 500; color: var(--suave); text-transform: uppercase; letter-spacing: .06em; margin-block: 16px 4px; }
+
+/* Tabla: solo líneas horizontales, como en rankings */
+.nd-tabla-wrap { overflow-x: auto; }
+.nd-tabla { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.nd-tabla th, .nd-tabla td { padding: 12px 12px 12px 0; text-align: left; white-space: nowrap; }
+.nd-tabla th:last-child, .nd-tabla td:last-child { padding-right: 0; }
+.nd-tabla thead th {
+  color: var(--suave); font-weight: 500; font-size: .72rem;
+  text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--linea);
+}
+.nd-tabla tbody td { border-bottom: 1px solid var(--linea); }
+.nd-tabla tbody tr:hover { background: var(--superficie); }
+
+.nd-tiempo { color: var(--amarillo); font-weight: 700; font-variant-numeric: tabular-nums; }
+.nd-sec { color: var(--suave); }
+
+/* Mensajes */
+.nd-vacio, .nd-error { padding-block: 16px; color: var(--suave); }
+.nd-error { border-top: 1px solid var(--rojo); color: var(--texto); }
+.nd-error code { color: var(--amarillo); }
+
+@media (max-width: 760px) {
+  .nd-arriba { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 480px) {
+  .nd-main { padding-block: 24px; }
+}

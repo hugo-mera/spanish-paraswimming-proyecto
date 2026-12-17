@@ -1,0 +1,3 @@
+requests>=2.31
+# Opcional: solo se usa si la web bloquea las peticiones directas (o con --navegador).
+# pip install playwright && playwright install chromium

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nadadores · Spanish Paraswimming</title>
+  <meta name="description" content="Ficha de cada nadador: últimas competiciones nacionales, clases deportivas y mejores marcas.">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/nadadores.css">
+  <link rel="stylesheet" href="../css/solicitud.css">
+</head>
+<body>
+  <header class="cabecera contenedor ancho">
+    <a class="marca" href="../">Spanish<span>Paraswimming</span></a>
+    <nav aria-label="Principal">
+      <a href="../">Inicio</a>
+      <a href="competiciones.html">Competiciones</a>
+      <a href="nadadores.html" aria-current="page">Nadadores</a>
+      <a href="rankings.html">Rankings</a>
+    </nav>
+  </header>
+
+  <main class="nd-main contenedor ancho">
+    <!-- Búsqueda: visible mientras no hay nadador seleccionado -->
+    <section id="nd-busqueda">
+      <h1>Nadadores</h1>
+      <p class="nd-sub" id="nd-resumen">Cargando datos…</p>
+      <form class="buscador" role="search" id="nd-form">
+        <label class="oculto" for="q">Buscar nadador</label>
+        <input id="q" type="search" placeholder="Busca un nadador por nombre o apellidos" autocomplete="off">
+      </form>
+      <p class="sol-aviso">
+        <button type="button" class="sol-boton" data-solicitud>¿No ves tu tiempo?</button>
+        Envíanos el enlace a los resultados oficiales y lo añadiremos.
+      </p>
+      <p class="nota" id="nd-estado" aria-live="polite"></p>
+      <ul class="lista" id="nd-lista"></ul>
+      <button type="button" class="nd-mas" id="nd-mas" hidden></button>
+    </section>
+
+    <!-- Ficha del nadador seleccionado -->
+    <article id="nd-ficha" hidden>
+      <a class="nd-volver" href="nadadores.html" id="nd-volver">← Todos los nadadores</a>
+      <h1 id="nd-nombre"></h1>
+      <p class="nd-sub" id="nd-datos"></p>
+
+      <div class="nd-arriba">
+        <section aria-labelledby="t-comps">
+          <h2 class="nd-titulo" id="t-comps">Últimas competiciones nacionales</h2>
+          <div id="nd-comps"></div>
+        </section>
+        <section aria-labelledby="t-clases">
+          <h2 class="nd-titulo" id="t-clases">Clases deportivas</h2>
+          <dl class="nd-clases" id="nd-clases"></dl>
+        </section>
+      </div>
+
+      <section aria-labelledby="t-marcas">
+        <div class="nd-marcas-cab">
+          <h2 class="nd-titulo" id="t-marcas">Mejores marcas</h2>
+          <label class="nd-filtro">Año
+            <select id="f-anio"><option value="" selected>Todos los años</option></select>
+          </label>
+        </div>
+        <p class="sol-aviso">
+          <button type="button" class="sol-boton" data-solicitud id="nd-solicitar">¿No ves tu tiempo?</button>
+          Envíanos el enlace a los resultados oficiales y lo añadiremos.
+        </p>
+        <div id="nd-marcas" aria-live="polite"></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="contenedor ancho">Datos obtenidos de los resultados publicados por B-Swim.</footer>
+
+  <script src="../js/pages/nadadores.js"></script>
+  <script src="../js/components/solicitud.js"></script>
+</body>
+</html>

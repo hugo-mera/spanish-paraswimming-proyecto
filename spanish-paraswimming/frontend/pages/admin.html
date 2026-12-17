@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administración · Spanish Paraswimming</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/nadadores.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script type="module" src="../js/pages/admin.js"></script>
+</head>
+<body>
+  <header class="cabecera contenedor ancho">
+    <a class="marca" href="../">Spanish<span>Paraswimming</span></a>
+    <nav aria-label="Principal">
+      <a href="../">Inicio</a>
+      <a href="competiciones.html">Competiciones</a>
+      <a href="nadadores.html">Nadadores</a>
+      <a href="rankings.html">Rankings</a>
+    </nav>
+  </header>
+
+  <main class="ad-main contenedor ancho">
+    <p class="nd-sub" id="ad-cargando">Comprobando sesión…</p>
+
+    <!-- Acceso -->
+    <section id="ad-login" class="ad-login" hidden>
+      <h1>Administración</h1>
+      <p class="nd-sub">Acceso restringido.</p>
+      <form id="f-login" class="ad-form">
+        <label class="ad-campo">Usuario
+          <input name="usuario" autocomplete="username" required maxlength="64" autocapitalize="off" spellcheck="false">
+        </label>
+        <label class="ad-campo">Contraseña
+          <input name="password" type="password" autocomplete="current-password" required maxlength="256">
+        </label>
+        <div class="ad-acciones"><button class="ad-boton primario">Entrar</button></div>
+        <p class="ad-msg" id="login-msg" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Panel -->
+    <section id="ad-panel" hidden>
+      <div class="ad-cab">
+        <h1>Panel de administración</h1>
+        <button type="button" class="ad-boton" id="salir">Cerrar sesión</button>
+      </div>
+
+      <div class="ad-pestanas" role="tablist" aria-label="Opciones">
+        <button type="button" role="tab" id="tab-importar" aria-controls="p-importar" aria-selected="true">Importar tiempos</button>
+        <button type="button" role="tab" id="tab-solicitudes" aria-controls="p-solicitudes" aria-selected="false" tabindex="-1">Solicitudes <span class="ad-contador" id="so-contador" hidden></span></button>
+        <button type="button" role="tab" id="tab-alta" aria-controls="p-alta" aria-selected="false" tabindex="-1">Añadir tiempo manual</button>
+        <button type="button" role="tab" id="tab-editar" aria-controls="p-editar" aria-selected="false" tabindex="-1">Editar entrada</button>
+        <button type="button" role="tab" id="tab-fusionar" aria-controls="p-fusionar" aria-selected="false" tabindex="-1">Fusionar</button>
+        <button type="button" role="tab" id="tab-competiciones" aria-controls="p-competiciones" aria-selected="false" tabindex="-1">Competiciones</button>
+        <button type="button" role="tab" id="tab-perfiles" aria-controls="p-perfiles" aria-selected="false" tabindex="-1">Perfiles</button>
+      </div>
+
+      <div role="tabpanel" id="p-importar" aria-labelledby="tab-importar">
+        <p class="nd-sub">Ejecuta los scrapers para añadir a la web los tiempos nuevos. Solo añaden: nunca borran ni modifican lo que ya hay.
+          Se ejecuta uno cada vez, y mientras tanto no se pueden guardar cambios manuales.</p>
+        <ul class="ad-scrapers" id="im-lista"></ul>
+
+        <section class="ad-ejecucion" id="im-ejecucion" aria-labelledby="im-titulo" hidden>
+          <div class="ad-cab">
+            <h2 class="nd-titulo" id="im-titulo">Ejecución</h2>
+            <button type="button" class="ad-boton peligro" id="im-detener" hidden>Detener</button>
+          </div>
+          <p class="nd-sub" id="im-estado" aria-live="polite"></p>
+          <pre class="ad-salida" id="im-salida" tabindex="0" aria-label="Salida del scraper"></pre>
+        </section>
+      </div>
+
+      <div role="tabpanel" id="p-solicitudes" aria-labelledby="tab-solicitudes" hidden>
+        <!-- 1. Lista -->
+        <div id="so-lista-vista">
+          <div class="ad-cab">
+            <p class="nd-sub">Tiempos que han pedido añadir los visitantes ("¿No ves tu tiempo?"). Comprueba el enlace antes de aceptar.</p>
+            <label class="nd-filtro">Mostrar
+              <select id="so-filtro">
+                <option value="pendiente" selected>Pendientes</option>
+                <option value="aceptada">Aceptadas</option>
+                <option value="denegada">Denegadas</option>
+                <option value="todas">Todas</option>
+              </select>
+            </label>
+          </div>
+          <p class="nota" id="so-estado" aria-live="polite"></p>
+          <ul class="ad-solicitudes" id="so-lista"></ul>
+        </div>
+
+        <!-- 2. Revisión -->
+        <div id="so-revision" hidden>
+          <button type="button" class="nd-volver ad-enlace" id="so-volver">← Volver a las solicitudes</button>
+          <h2 class="nd-titulo">Revisar solicitud</h2>
+          <dl class="ad-sol-meta" id="so-meta"></dl>
+          <p class="nd-sub">Corrige lo que haga falta (o elige la competición si ya está en la lista) y acepta para añadir el tiempo.</p>
+          <div id="so-form"></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-alta" aria-labelledby="tab-alta" hidden>
+        <p class="nd-sub">Añade un resultado individual con todos sus datos. Se guarda como tiempo manual.</p>
+        <div id="alta-form"></div>
+      </div>
+
+      <div role="tabpanel" id="p-editar" aria-labelledby="tab-editar" hidden>
+        <!-- 1. Buscar nadador -->
+        <div id="ed-busqueda">
+          <form class="buscador" role="search" id="f-buscar">
+            <label class="oculto" for="q-nadador">Buscar nadador</label>
+            <input id="q-nadador" type="search" placeholder="Busca un nadador por nombre o apellidos" autocomplete="off" maxlength="100">
+          </form>
+          <p class="nota" id="ed-estado" aria-live="polite"></p>
+          <ul class="lista" id="ed-nadadores"></ul>
+        </div>
+
+        <!-- 2. Entradas del nadador -->
+        <div id="ed-entradas" hidden>
+          <button type="button" class="nd-volver ad-enlace" id="ed-volver-busqueda">← Buscar otro nadador</button>
+          <h2 class="nd-titulo" id="ed-nombre"></h2>
+          <label class="nd-filtro ad-filtro">Filtrar
+            <input id="ed-filtro" type="search" placeholder="Prueba, competición, año…" maxlength="60" autocomplete="off">
+          </label>
+          <p class="nota" id="ed-cuenta" aria-live="polite"></p>
+          <div class="nd-tabla-wrap">
+            <table class="nd-tabla ad-tabla">
+              <thead><tr><th>Fecha</th><th>Prueba</th><th>Piscina</th><th>Clase</th><th>Tiempo</th><th>Estado</th><th>Competición</th><th>Fuente</th><th><span class="oculto">Acciones</span></th></tr></thead>
+              <tbody id="ed-filas"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Formulario de edición -->
+        <div id="ed-editor" hidden>
+          <button type="button" class="nd-volver ad-enlace" id="ed-volver-entradas">← Volver a las entradas</button>
+          <h2 class="nd-titulo">Editar entrada</h2>
+          <p class="nd-sub" id="ed-origen"></p>
+          <div id="editar-form"></div>
+        </div>
+      </div>
+
+      <!-- Fusionar duplicados -->
+      <div role="tabpanel" id="p-fusionar" aria-labelledby="tab-fusionar" hidden>
+        <div class="ad-cab">
+          <p class="nd-sub">Une nadadores, clubs o competiciones duplicados. Nunca se fusiona nada automáticamente: tú decides.
+            Al fusionar se guarda un alias y los scrapers lo aplican a lo que importen después.</p>
+          <label class="nd-filtro">Tipo
+            <select id="fu-tipo">
+              <option value="nadador" selected>Nadadores</option>
+              <option value="club">Clubs</option>
+              <option value="competicion">Competiciones</option>
+            </select>
+          </label>
+        </div>
+
+        <h2 class="nd-titulo">Posibles duplicados</h2>
+        <p class="nota" id="fu-estado" aria-live="polite"></p>
+        <ul class="ad-pares" id="fu-pares"></ul>
+        <button type="button" class="nd-mas" id="fu-mas" hidden></button>
+
+        <h2 class="nd-titulo ad-separado">Fusionar a mano</h2>
+        <p class="nd-sub">Para los que no salen arriba: busca y marca cuál desaparece y cuál se conserva.</p>
+        <form class="buscador" role="search" id="fu-buscar">
+          <label class="oculto" for="fu-q">Buscar</label>
+          <input id="fu-q" type="search" placeholder="Busca por nombre" autocomplete="off" maxlength="100">
+        </form>
+        <ul class="lista" id="fu-resultados"></ul>
+        <div class="ad-seleccion" id="fu-seleccion" hidden>
+          <p><span class="ad-etq">Desaparece</span> <strong id="fu-origen">—</strong></p>
+          <p><span class="ad-etq">Se conserva</span> <strong id="fu-destino">—</strong></p>
+          <div class="ad-acciones">
+            <button type="button" class="ad-boton primario" id="fu-fusionar" disabled>Fusionar</button>
+            <button type="button" class="ad-boton" id="fu-limpiar">Limpiar</button>
+          </div>
+        </div>
+        <p class="ad-msg" id="fu-msg" role="status"></p>
+
+        <details class="ad-alias" id="fu-alias-caja">
+          <summary>Alias guardados (<span id="fu-nalias">0</span>)</summary>
+          <p class="nota">Quitar un alias no deshace la fusión: solo hace que los scrapers dejen de aplicarlo.</p>
+          <ul class="lista" id="fu-alias"></ul>
+        </details>
+      </div>
+
+      <!-- Editar competiciones -->
+      <div role="tabpanel" id="p-competiciones" aria-labelledby="tab-competiciones" hidden>
+        <p class="nd-sub">Corrige el nombre, la fecha, la sede o la piscina de una competición. Sin piscina, sus resultados
+          no salen en los rankings al filtrar por 25 o 50 m.</p>
+
+        <section class="ad-editor-comp" id="co-editor" hidden aria-labelledby="co-titulo">
+          <h2 class="nd-titulo" id="co-titulo">Editar competición</h2>
+          <form class="ad-form" id="co-form" novalidate>
+            <div class="ad-rejilla">
+              <label class="ad-campo ad-ancho">Nombre
+                <input name="nombre" required maxlength="150">
+                <small class="ad-error" data-error="nombre"></small>
+              </label>
+              <label class="ad-campo">Fecha de inicio
+                <input name="fecha" type="date" required min="1960-01-01">
+                <small class="ad-error" data-error="fecha"></small>
+              </label>
+              <label class="ad-campo">Sede
+                <input name="sede" maxlength="80">
+                <small class="ad-error" data-error="sede"></small>
+              </label>
+              <label class="ad-campo">Piscina
+                <select name="piscina_m"><option value="">Sin indicar</option><option value="50">50 m</option><option value="25">25 m</option></select>
+                <small class="ad-error" data-error="piscina_m"></small>
+              </label>
+            </div>
+            <div class="ad-acciones">
+              <button class="ad-boton primario">Guardar</button>
+              <button type="button" class="ad-boton" id="co-cancelar">Cancelar</button>
+            </div>
+            <p class="ad-msg" data-msg role="status"></p>
+          </form>
+        </section>
+
+        <div class="ad-cab">
+          <label class="nd-filtro ad-filtro">Filtrar
+            <input id="co-filtro" type="search" placeholder="Nombre, sede, año…" maxlength="60" autocomplete="off">
+          </label>
+          <label class="ad-check"><input type="checkbox" id="co-sin-piscina"> Solo sin piscina</label>
+        </div>
+        <p class="nota" id="co-estado" aria-live="polite"></p>
+        <div class="nd-tabla-wrap">
+          <table class="nd-tabla ad-tabla">
+            <thead><tr><th>Fecha</th><th>Competición</th><th>Sede</th><th>Piscina</th><th>Resultados</th><th><span class="oculto">Acciones</span></th></tr></thead>
+            <tbody id="co-filas"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Perfiles de nadador -->
+      <div role="tabpanel" id="p-perfiles" aria-labelledby="tab-perfiles" hidden>
+        <p class="nd-sub">Nacionalidad e historial de clases de un nadador. Cada resultado conserva la clase con la que se nadó:
+          esto solo cambia la ficha del nadador y el filtro de nacionalidad de los rankings.</p>
+        <div id="pe-busqueda">
+          <form class="buscador" role="search" id="pe-buscar">
+            <label class="oculto" for="pe-q">Buscar nadador</label>
+            <input id="pe-q" type="search" placeholder="Busca un nadador por nombre o apellidos" autocomplete="off" maxlength="100">
+          </form>
+          <p class="nota" id="pe-estado" aria-live="polite"></p>
+          <ul class="lista" id="pe-lista"></ul>
+        </div>
+
+        <div id="pe-editor" hidden>
+          <button type="button" class="nd-volver ad-enlace" id="pe-volver">← Buscar otro nadador</button>
+          <h2 class="nd-titulo" id="pe-nombre"></h2>
+          <p class="nd-sub" id="pe-detalle"></p>
+          <form class="ad-form" id="pe-form" novalidate>
+            <fieldset>
+              <legend>Nacionalidad</legend>
+              <div class="ad-rejilla">
+                <label class="ad-campo">Código del país (3 letras)
+                  <input name="nacionalidad" maxlength="3" list="dl-paises" placeholder="ESP" autocapitalize="characters" autocomplete="off">
+                  <small class="ad-ayuda">Vacío: sin indicar (en los rankings cuenta como española).</small>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Historial de clases</legend>
+              <div class="nd-tabla-wrap">
+                <table class="nd-tabla ad-tabla ad-clases">
+                  <thead><tr><th>Clase</th><th>Desde</th><th>Hasta</th><th><span class="oculto">Quitar</span></th></tr></thead>
+                  <tbody id="pe-clases"></tbody>
+                </table>
+              </div>
+              <p class="nota" id="pe-sin-clases">Sin historial: la ficha muestra las clases de sus resultados.</p>
+              <div class="ad-acciones">
+                <button type="button" class="ad-boton" id="pe-anadir">Añadir clase</button>
+                <button type="button" class="ad-boton" id="pe-copiar">Copiar de sus resultados</button>
+              </div>
+              <p class="nota" id="pe-resultados"></p>
+            </fieldset>
+            <div class="ad-acciones"><button class="ad-boton primario">Guardar perfil</button></div>
+            <p class="ad-msg" data-msg role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contenedor ancho">Datos obtenidos de los resultados publicados por B-Swim.</footer>
+
+  <!-- Formulario de una entrada: se usa para añadir y para editar. -->
+  <template id="t-entrada">
+    <form class="ad-form" novalidate>
+      <fieldset>
+        <legend>Nadador</legend>
+        <div class="ad-rejilla">
+          <label class="ad-campo ad-ancho">Nombre y apellidos
+            <input name="nombre" required maxlength="80" placeholder="Nombre, APELLIDOS" autocomplete="off">
+            <small class="ad-ayuda">Formato habitual: «Nombre, APELLIDOS». Si ya existe, elígelo de la lista.</small>
+            <small class="ad-error" data-error="nombre"></small>
+          </label>
+          <label class="ad-campo">Sexo
+            <select name="sexo" required><option value="">—</option><option value="M">Masculino</option><option value="F">Femenino</option></select>
+            <small class="ad-error" data-error="sexo"></small>
+          </label>
+          <label class="ad-campo">Año de nacimiento
+            <input name="anio_nacimiento" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="2004">
+            <small class="ad-error" data-error="anio_nacimiento"></small>
+          </label>
+          <label class="ad-campo">Clase
+            <input name="clase" maxlength="4" placeholder="S8" autocapitalize="characters" pattern="(S|SB|SM)([1-9]|1[0-6])">
+            <small class="ad-error" data-error="clase"></small>
+          </label>
+          <label class="ad-campo">Club
+            <input name="club" maxlength="80">
+            <small class="ad-error" data-error="club"></small>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Prueba</legend>
+        <div class="ad-rejilla">
+          <label class="ad-campo">Distancia
+            <select name="distancia" required>
+              <option value="">—</option>
+              <option value="25">25 m</option><option value="50">50 m</option><option value="75">75 m</option>
+              <option value="100">100 m</option><option value="150">150 m</option><option value="200">200 m</option>
+              <option value="400">400 m</option><option value="800">800 m</option><option value="1500">1500 m</option>
+            </select>
+            <small class="ad-error" data-error="distancia"></small>
+          </label>
+          <label class="ad-campo">Estilo
+            <select name="estilo" required>
+              <option value="">—</option>
+              <option value="libre">Libre</option><option value="espalda">Espalda</option><option value="braza">Braza</option>
+              <option value="mariposa">Mariposa</option><option value="estilos">Estilos</option>
+            </select>
+            <small class="ad-error" data-error="estilo"></small>
+          </label>
+          <label class="ad-campo">Piscina
+            <select name="piscina_m" required><option value="">—</option><option value="50">50 m</option><option value="25">25 m</option></select>
+            <small class="ad-error" data-error="piscina_m"></small>
+          </label>
+          <label class="ad-campo">Tiempo
+            <input name="tiempo" maxlength="8" placeholder="1:05.32" inputmode="decimal" autocomplete="off">
+            <small class="ad-error" data-error="tiempo"></small>
+          </label>
+          <label class="ad-campo">Estado
+            <select name="estado" required>
+              <option value="OK">OK</option><option value="DSQ">DSQ · descalificado</option><option value="DNS">DNS · no sale</option>
+              <option value="DNF">DNF · no termina</option><option value="WDR">WDR · retirado</option><option value="NP">NP · no presentado</option>
+              <option value="BAJA">BAJA</option><option value="EXH">EXH · exhibición</option>
+            </select>
+            <small class="ad-error" data-error="estado"></small>
+          </label>
+          <label class="ad-campo">Posición
+            <input name="posicion" inputmode="numeric" maxlength="3" pattern="\d{1,3}">
+            <small class="ad-error" data-error="posicion"></small>
+          </label>
+          <label class="ad-campo">Puntos
+            <input name="puntos" inputmode="numeric" maxlength="4" pattern="\d{1,4}">
+            <small class="ad-error" data-error="puntos"></small>
+          </label>
+          <label class="ad-campo">Categoría
+            <input name="categoria" maxlength="40" placeholder="Open, Abs.…">
+            <small class="ad-error" data-error="categoria"></small>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Competición</legend>
+        <div class="ad-rejilla">
+          <label class="ad-campo ad-ancho">Competición
+            <select name="competicion"><option value="">Otra (no está en la lista)</option></select>
+            <small class="ad-error" data-error="competicion"></small>
+          </label>
+          <label class="ad-campo ad-ancho" data-otra>Nombre de la competición o lugar
+            <input name="competicion_nombre" maxlength="120">
+            <small class="ad-error" data-error="competicion_nombre"></small>
+          </label>
+          <label class="ad-campo" data-otra>Sede
+            <input name="sede" maxlength="80">
+            <small class="ad-error" data-error="sede"></small>
+          </label>
+          <label class="ad-campo">Fecha de la prueba
+            <input name="fecha_prueba" type="date" required min="1960-01-01">
+            <small class="ad-error" data-error="fecha_prueba"></small>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="ad-acciones">
+        <button class="ad-boton primario" data-accion="guardar">Guardar</button>
+        <button type="button" class="ad-boton peligro" data-accion="eliminar" hidden>Eliminar entrada</button>
+      </div>
+      <p class="ad-msg" data-msg role="status"></p>
+    </form>
+  </template>
+
+  <!-- Tarjeta de un scraper (pestaña Importar tiempos). -->
+  <template id="t-scraper">
+    <li class="ad-scraper">
+      <div class="ad-scraper-texto">
+        <h3 data-nombre></h3>
+        <p data-descripcion></p>
+      </div>
+      <form class="ad-scraper-form">
+        <label class="ad-campo" data-modo>Modo
+          <select name="modo"></select>
+        </label>
+        <label class="ad-check" data-modo><input type="checkbox" name="simular"> Simular (no guarda, solo el informe)</label>
+        <button class="ad-boton primario" data-ejecutar>Ejecutar</button>
+        <small class="ad-ayuda" data-nota></small>
+      </form>
+    </li>
+  </template>
+
+  <!-- Tarjeta de una solicitud. -->
+  <template id="t-solicitud">
+    <li class="ad-solicitud">
+      <div>
+        <strong data-nombre></strong>
+        <p class="ad-sol-prueba"><span data-prueba></span> <span class="nd-tiempo" data-tiempo></span></p>
+        <small data-detalle></small>
+        <small class="ad-sol-aviso" data-existe></small>
+        <small data-revision></small>
+      </div>
+      <div class="ad-sol-lado">
+        <span class="ad-sol-estado" data-estado></span>
+        <a data-url target="_blank" rel="noopener noreferrer nofollow">Ver resultados ↗</a>
+        <button type="button" class="ad-boton" data-revisar>Revisar</button>
+      </div>
+    </li>
+  </template>
+
+  <!-- Par de posibles duplicados (Fusionar). -->
+  <template id="t-par">
+    <li class="ad-par">
+      <p class="ad-par-motivo" data-motivo></p>
+      <div class="ad-par-lados">
+        <div class="ad-par-lado" data-lado="a">
+          <strong data-nombre></strong>
+          <small data-detalle></small>
+          <small data-n></small>
+          <button type="button" class="ad-boton" data-conservar>Conservar este</button>
+        </div>
+        <div class="ad-par-lado" data-lado="b">
+          <strong data-nombre></strong>
+          <small data-detalle></small>
+          <small data-n></small>
+          <button type="button" class="ad-boton" data-conservar>Conservar este</button>
+        </div>
+      </div>
+      <button type="button" class="ad-enlace ad-descartar" data-descartar>No son el mismo</button>
+    </li>
+  </template>
+
+  <datalist id="dl-paises">
+    <option value="ESP" label="España"></option><option value="AND" label="Andorra"></option><option value="POR" label="Portugal"></option>
+    <option value="FRA" label="Francia"></option><option value="ITA" label="Italia"></option><option value="GBR" label="Gran Bretaña"></option>
+    <option value="IRL" label="Irlanda"></option><option value="GER" label="Alemania"></option><option value="NED" label="Países Bajos"></option>
+    <option value="BEL" label="Bélgica"></option><option value="SUI" label="Suiza"></option><option value="AUT" label="Austria"></option>
+    <option value="POL" label="Polonia"></option><option value="UKR" label="Ucrania"></option><option value="CZE" label="Chequia"></option>
+    <option value="HUN" label="Hungría"></option><option value="GRE" label="Grecia"></option><option value="TUR" label="Turquía"></option>
+    <option value="SWE" label="Suecia"></option><option value="NOR" label="Noruega"></option><option value="DEN" label="Dinamarca"></option>
+    <option value="FIN" label="Finlandia"></option><option value="ROU" label="Rumanía"></option><option value="MAR" label="Marruecos"></option>
+    <option value="ALG" label="Argelia"></option><option value="USA" label="Estados Unidos"></option><option value="CAN" label="Canadá"></option>
+    <option value="MEX" label="México"></option><option value="COL" label="Colombia"></option><option value="VEN" label="Venezuela"></option>
+    <option value="ARG" label="Argentina"></option><option value="BRA" label="Brasil"></option><option value="CHI" label="Chile"></option>
+    <option value="PER" label="Perú"></option><option value="CUB" label="Cuba"></option><option value="CHN" label="China"></option>
+    <option value="JPN" label="Japón"></option><option value="AUS" label="Australia"></option>
+  </datalist>
+
+  <datalist id="dl-nadadores"></datalist>
+</body>
+</html>

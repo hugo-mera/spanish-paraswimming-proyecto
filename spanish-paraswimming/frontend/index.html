@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spanish Paraswimming</title>
+  <meta name="description" content="Resultados e histórico de la natación paralímpica española.">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/pages/home.js"></script>
+</head>
+<body>
+  <header class="cabecera contenedor">
+    <a class="marca" href="./">Spanish<span>Paraswimming</span></a>
+    <nav aria-label="Principal">
+      <a href="./" aria-current="page">Inicio</a>
+      <a href="pages/competiciones.html">Competiciones</a>
+      <a href="pages/nadadores.html">Nadadores</a>
+      <a href="pages/rankings.html">Rankings</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <section class="portada">
+      <h1>Cada marca <em>cuenta</em>.</h1>
+      <p>Resultados e histórico de la natación paralímpica española.</p>
+    </section>
+
+    <dl class="cifras">
+      <div><dt>Competiciones</dt><dd id="n-competiciones">–</dd></div>
+      <div><dt>Nadadores</dt><dd id="n-nadadores">–</dd></div>
+      <div><dt>Resultados</dt><dd id="n-resultados">–</dd></div>
+    </dl>
+
+    <section aria-labelledby="t-ultimas">
+      <h2 id="t-ultimas">Últimas competiciones</h2>
+      <ul class="lista" id="competiciones"></ul>
+    </section>
+  </main>
+
+  <footer class="contenedor">
+    Datos obtenidos de los resultados publicados por B-Swim, World ParaSwimming y MyParaSwim.
+    <a class="acceso-admin" href="pages/admin.html">Administración</a>
+  </footer>
+</body>
+</html>
