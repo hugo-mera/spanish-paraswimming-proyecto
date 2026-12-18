@@ -374,11 +374,11 @@
   }
 
   function cargaDatos() {
-    if (window.DATOS) return Promise.resolve(window.DATOS);
+    if (window.DATOS) return Promise.resolve(expandeResultados(window.DATOS));
     return fetch(URL_DATOS).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
-    });
+    }).then(expandeResultados); // formato compacto: js/datos-compactos.js
   }
 
   function init() {
@@ -412,7 +412,7 @@
       estado.nadadores.forEach(function (n) { estado.porId[n.id] = n; });
       $('nd-resumen').textContent = estado.nadadores.length
         ? numero.format(estado.nadadores.length) + ' nadadores en la base de datos.'
-        : 'Todavía no hay datos. Ejecuta el scraper o copia tiempos.json en la carpeta datos.';
+        : 'Todavía no hay datos. Ejecuta un scraper para crear los datos (carpeta datos).';
       pintaLista();
       muestraSegunUrl();
     }).catch(function () {

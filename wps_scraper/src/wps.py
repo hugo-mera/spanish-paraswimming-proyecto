@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Scraper de los rankings oficiales de World Para Swimming (IPC SDMS).
 
-Lee los rankings (todas las pruebas y clases, piscina de 50 y de 25) y añade a tiempos.json
+Lee los rankings (todas las pruebas y clases, piscina de 50 y de 25) y añade a resultados.tsv
 los tiempos individuales de los nadadores españoles (NPC = ESP).
 
 - --update (también sin opciones): solo el ranking del año en curso, descargado siempre de nuevo.
   Solo añade los tiempos que no estén; no borra ni modifica ninguna entrada existente.
 - --historico: todos los años desde el actual hasta el primer ranking publicado.
-- No se añade un tiempo si ya hay en tiempos.json una entrada del mismo nadador, con el mismo
+- No se añade un tiempo si ya hay en resultados.tsv una entrada del mismo nadador, con el mismo
   tiempo y una fecha a ±2 días (venga de B-Swim o de una ejecución anterior).
 - No se crean competiciones: el campo `competicion` lleva solo el lugar (p. ej. "Funchal").
 
@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import json
 import os
 import random
 import re
@@ -32,10 +31,11 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-DATOS_DEFECTO = RAIZ.parent / 'spanish-paraswimming' / 'datos' / 'tiempos.json'
+DATOS_DEFECTO = RAIZ.parent / 'spanish-paraswimming' / 'datos' / 'resultados.tsv'
 # Alias de la web (fusiones de duplicados): módulo compartido por los tres scrapers.
 sys.path.insert(0, str(RAIZ.parent / 'comun'))
 from alias import Alias  # noqa: E402
+import tiempos  # noqa: E402
 
 WEB = 'https://www.ipc-services.org/sdms/web'
 PORTADA = f'{WEB}/rankings/swm'
@@ -289,7 +289,7 @@ def dias_entre(a: str, b: str) -> int | None:
 
 
 class Base:
-    """Lo que ya hay en tiempos.json, indexado para buscar duplicados y nombres."""
+    """Lo que ya hay en resultados.tsv, indexado para buscar duplicados y nombres."""
 
     def __init__(self, resultados: list[dict]):
         self.por_tiempo = defaultdict(list)
@@ -348,18 +348,14 @@ class Base:
         return None
 
 
-# ---------------------------------------------------------------- tiempos.json
+# ---------------------------------------------------------------- datos (resultados.tsv + competiciones.json)
 
 def leer_datos(ruta: Path) -> dict:
-    if not ruta.exists():
-        return {'resumen': {}, 'competiciones': [], 'resultados': []}
+    """resultados.tsv + competiciones.json (comun/tiempos.py). Si están dañados, se detiene sin tocarlos."""
     try:
-        datos = json.loads(ruta.read_text(encoding='utf-8'))
-    except json.JSONDecodeError as e:
-        raise SystemExit(f'{ruta} existe pero no es un JSON válido ({e}). No se toca.')
-    if not isinstance(datos.get('competiciones'), list) or not isinstance(datos.get('resultados'), list):
-        raise SystemExit(f'{ruta} no tiene el formato esperado (faltan "competiciones" o "resultados"). No se toca.')
-    return datos
+        return tiempos.leer(ruta)
+    except RuntimeError as e:
+        raise SystemExit(str(e))
 
 
 def resumen(datos: dict) -> dict:
@@ -386,20 +382,14 @@ def resumen(datos: dict) -> dict:
 
 
 def guardar(ruta: Path, datos: dict):
-    """Mismo formato que salida.js (un elemento por línea) y escritura atómica."""
-    linea = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
-    texto = ('{\n"resumen": ' + json.dumps(datos['resumen'], ensure_ascii=False, indent=2)
-             + ',\n"competiciones": [\n' + ',\n'.join(map(linea, datos['competiciones']))
-             + '\n],\n"resultados": [\n' + ',\n'.join(map(linea, datos['resultados'])) + '\n]\n}\n')
-    tmp = ruta.with_name(ruta.name + '.tmp')
-    tmp.write_text(texto, encoding='utf-8')
-    tmp.replace(ruta)
+    """Escritura atómica (temporales + renombrar)."""
+    tiempos.guardar(ruta, datos)
 
 
 # ---------------------------------------------------------------- programa
 
 def argumentos():
-    p = argparse.ArgumentParser(description='Añade a tiempos.json los tiempos de nadadores españoles de los rankings de World Para Swimming.')
+    p = argparse.ArgumentParser(description='Añade a resultados.tsv los tiempos de nadadores españoles de los rankings de World Para Swimming.')
     modo = p.add_mutually_exclusive_group()
     modo.add_argument('--update', action='store_true',
                       help='actualizar con el ranking del año en curso (es lo que se hace si no se indica modo): '
@@ -408,13 +398,13 @@ def argumentos():
     modo.add_argument('--anios', nargs='+', type=int, metavar='AÑO', help='solo estos años (p. ej. --anios 2024 2025)')
     p.add_argument('--piscina', choices=['25', '50', 'ambas'], default='ambas', help='por defecto, ambas')
     p.add_argument('--tipo', default='world', help='tipo de ranking de SDMS (por defecto world: Official World Rankings)')
-    p.add_argument('--datos', default=os.environ.get('DATOS') or str(DATOS_DEFECTO), help='tiempos.json (o variable DATOS)')
+    p.add_argument('--datos', default=os.environ.get('DATOS') or str(DATOS_DEFECTO), help='resultados.tsv (o variable DATOS)')
     p.add_argument('--salida', default=str(RAIZ / 'salida'), help='carpeta del informe (por defecto salida/)')
     p.add_argument('--cache', default=str(RAIZ / 'cache'), help='carpeta de los XML descargados (por defecto cache/)')
     p.add_argument('--refrescar', action='store_true', help='descargar de nuevo aunque el XML esté en caché')
     p.add_argument('--pausa', type=float, default=4.0, help='segundos mínimos entre peticiones (por defecto 4)')
     p.add_argument('--navegador', action='store_true', help='descargar siempre con Playwright (navegador real)')
-    p.add_argument('--simular', action='store_true', help='no escribir tiempos.json: solo el informe')
+    p.add_argument('--simular', action='store_true', help='no escribir resultados.tsv: solo el informe')
     return p.parse_args()
 
 
@@ -498,7 +488,7 @@ def main():
         print(f"\nLeídos: {totales['leidos']} · añadidos: {totales['nuevos']} · ya estaban: {totales['duplicados']}"
               f" · errores: {totales['errores']} · nadadores sin emparejar con B-Swim: {sin_emparejar}")
         print(alias.informe())
-        print(f'Informe: {archivo}' + (' (simulación: tiempos.json no se ha tocado)' if op.simular else ''))
+        print(f'Informe: {archivo}' + (' (simulación: resultados.tsv no se ha tocado)' if op.simular else ''))
     if totales['errores']:
         sys.exit(3)
 

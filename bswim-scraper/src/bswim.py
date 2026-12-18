@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Scraper de B-Swim (https://www.b-swim.com/resultados/): lee los PDF de resultados de Splash Meet Manager y amplía
-tiempos.json (traducción a Python del scraper en JavaScript, con dos cambios):
+resultados.tsv (traducción a Python del scraper en JavaScript, con dos cambios):
 
 - Modos: --historico recorre todo el índice de resultados y procesa todas las competiciones que falten, aunque las
   primeras ya estén guardadas. --update (también sin opciones) recorre el índice desde el principio (lo más reciente)
-  y se detiene en cuanto encuentra seguidas varias competiciones que ya están en tiempos.json (--parar-tras, 3).
-- Duplicados: antes de añadir un tiempo se comprueba si ya hay en tiempos.json una entrada del mismo nadador, con el
+  y se detiene en cuanto encuentra seguidas varias competiciones que ya están en resultados.tsv (--parar-tras, 3).
+- Duplicados: antes de añadir un tiempo se comprueba si ya hay en resultados.tsv una entrada del mismo nadador, con el
   mismo tiempo y con una fecha a ±2 días (de WPS, de MyParaSwim o de otra competición de B-Swim). Si la hay, no se
   añade; queda en salida/duplicados.csv.
 """
@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from descarga import Cliente, clave_url, competicion_desde_url, descubrir  # noqa: E402
 from lector import analizar, lineas_de_pdf  # noqa: E402
-from salida import (clave_resultado, construir, guardar_json, leer_previo, misma_competicion, origen,  # noqa: E402
+from salida import (clave_resultado, construir, guardar_datos, leer_previo, misma_competicion, origen,  # noqa: E402
                     vacio)
 
 # Alias de la web (fusiones de duplicados): módulo compartido por los tres scrapers.
@@ -32,12 +32,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / 'comun'))
 from alias import Alias  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
-DATOS_DEFECTO = RAIZ.parent / 'spanish-paraswimming' / 'datos' / 'tiempos.json'
+DATOS_DEFECTO = RAIZ.parent / 'spanish-paraswimming' / 'datos' / 'resultados.tsv'
 INDICE = 'https://www.b-swim.com/resultados/'
 
 
 def argumentos():
-    p = argparse.ArgumentParser(description='Lee los PDF de resultados de B-Swim y amplía tiempos.json.')
+    p = argparse.ArgumentParser(description='Lee los PDF de resultados de B-Swim y amplía resultados.tsv.')
     modo = p.add_mutually_exclusive_group()
     modo.add_argument('--update', action='store_true',
                       help='actualización (es lo que se hace si no se indica modo): recorre el índice desde lo más '
@@ -50,14 +50,14 @@ def argumentos():
                    help='--update: se detiene tras N competiciones seguidas ya guardadas (por defecto 3)')
     p.add_argument('--max', type=int, help='procesa como mucho N competiciones pendientes (para probar)')
     p.add_argument('--indice', default=INDICE, help=f'índice de resultados (por defecto {INDICE})')
-    p.add_argument('--datos', default=os.environ.get('DATOS') or str(DATOS_DEFECTO), help='tiempos.json (o variable DATOS)')
+    p.add_argument('--datos', default=os.environ.get('DATOS') or str(DATOS_DEFECTO), help='resultados.tsv (o variable DATOS)')
     p.add_argument('--salida', default=str(RAIZ / 'salida'), help='carpeta de informes (por defecto salida/)')
     p.add_argument('--cache', default=str(RAIZ / 'cache'), help='carpeta de los PDF descargados (por defecto cache/)')
     p.add_argument('--pausa', type=float, default=1.0, help='segundos mínimos entre peticiones (por defecto 1)')
     p.add_argument('--refrescar', action='store_true', help='vuelve a descargar los PDF guardados en caché')
     p.add_argument('--desde-cero', action='store_true',
-                   help='ignora lo de B-Swim en tiempos.json y lo rehace (conserva los tiempos de WPS y MyParaSwim)')
-    p.add_argument('--simular', action='store_true', help='no escribe tiempos.json: solo los informes')
+                   help='ignora lo de B-Swim en resultados.tsv y lo rehace (conserva los tiempos de WPS y MyParaSwim)')
+    p.add_argument('--simular', action='store_true', help='no escribe resultados.tsv: solo los informes')
     return p.parse_args()
 
 
@@ -81,7 +81,7 @@ def csv(columnas: list[str], filas: list[dict]) -> str:
 
 @contextmanager
 def sin_interrupciones():
-    """Ctrl+C mientras se escribe tiempos.json: se termina de escribir y luego se interrumpe."""
+    """Ctrl+C mientras se escribe resultados.tsv: se termina de escribir y luego se interrumpe."""
     pendiente = []
     anterior = signal.signal(signal.SIGINT, lambda *_: pendiente.append(True))
     try:
@@ -241,7 +241,7 @@ class Scraper:
 
         print('\n──────── Informe de la ejecución ────────')
         print(f"Competiciones vistas en el índice: {i['detectadas']}{i['parada']}")
-        print(f"Ya estaban en tiempos.json (saltadas): {i['ya_estaban']}")
+        print(f"Ya estaban en resultados.tsv (saltadas): {i['ya_estaban']}")
         print(f"Guardadas en esta ejecución: {len(i['guardadas'])} "
               f"({sum(len(c['filas']) for c in i['guardadas']) - i['omitidos']} resultados nuevos)")
         if i['omitidos']:
@@ -326,7 +326,7 @@ class Scraper:
         piscina_por_url = {clave_url(u): c for c in anterior['competiciones'] for u in direcciones(c) if u}
         piscina_por_huella = {h: c for c in anterior['competiciones'] for h in (c.get('huellas') or [])}
         if previo['competiciones']:
-            print(f"tiempos.json existente: {len(previo['competiciones'])} competiciones, {len(previo['resultados'])} resultados")
+            print(f"resultados.tsv existente: {len(previo['competiciones'])} competiciones, {len(previo['resultados'])} resultados")
 
         # Resultados ya guardados por competición, para reconocer la misma competición publicada en otra dirección.
         claves_previas: dict[str, set] = {}
@@ -349,7 +349,7 @@ class Scraper:
             informe['omitidos'] = len(datos['omitidos'])
             with sin_interrupciones():
                 if not op.simular:
-                    guardar_json(ruta, datos)
+                    guardar_datos(ruta, datos)
                 nombres = {c['id']: c['nombre'] for c in datos['competiciones']}
                 (self.salida / 'competiciones.txt').write_text(
                     ''.join(c['nombre'] + '\n' for c in datos['competiciones']), encoding='utf-8')
@@ -454,7 +454,7 @@ class Scraper:
             nuevas.append(r)
             guardadas.append({'ref': r, 'claves': {clave_resultado(f) for f in r['filas']}})
             guardar()  # se guarda tras cada competición por si se interrumpe
-            # Solo cuenta como guardada cuando ya está escrita en tiempos.json.
+            # Solo cuenta como guardada cuando ya está escrita en resultados.tsv.
             informe['guardadas'].append(r)
             if not r['completa']:
                 informe['incompletas'].append(r)

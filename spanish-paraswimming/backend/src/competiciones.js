@@ -1,6 +1,6 @@
 // Competiciones de B-Swim: lista y resultados prueba por prueba.
 // Los tiempos de WPS y MyParaSwim (sin competición en la lista) no se muestran aquí.
-// Se calcula a partir de brutos() y se guarda en caché mientras tiempos.json no cambie.
+// Se calcula a partir de brutos() y se guarda en caché mientras resultados.tsv no cambie.
 import { brutos, normalizar } from './data.js';
 
 const esSi = (v) => /^s[ií]$/i.test(String(v ?? ''));

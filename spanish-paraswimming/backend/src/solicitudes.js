@@ -1,5 +1,5 @@
 // Solicitudes de tiempos ("¿No ves tu tiempo?"): las envía cualquier visitante y las revisa el administrador.
-// Se guardan en datos/solicitudes.json, separadas de tiempos.json (los scrapers no las ven).
+// Se guardan en datos/solicitudes.json, separadas de resultados.tsv (los scrapers no las ven).
 import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Scraper de MyParaSwim (https://myparaswim.com).
 
-Añade a tiempos.json los tiempos individuales de los nadadores españoles que tiene MyParaSwim:
+Añade a resultados.tsv los tiempos individuales de los nadadores españoles que tiene MyParaSwim:
 todas sus marcas (no solo la mejor de cada año, como el ranking WPS), piscina de 50 y de 25 m.
 
 - --update (también sin opciones): tiempos del año en curso de los nadadores que han nadado este año.
   Solo añade los que no estén; no borra ni modifica ninguna entrada existente.
 - --historico: todos los tiempos de todos los nadadores españoles.
-- No se añade un tiempo si ya hay en tiempos.json una entrada del mismo nadador, con el mismo
+- No se añade un tiempo si ya hay en resultados.tsv una entrada del mismo nadador, con el mismo
   tiempo y una fecha a ±2 días (venga de B-Swim, de WPS o de una ejecución anterior).
 - No se crean competiciones: `competicion` lleva el nombre de la competición o, si no lo hay, la ciudad.
 
@@ -31,10 +31,11 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-DATOS_DEFECTO = RAIZ.parent / 'spanish-paraswimming' / 'datos' / 'tiempos.json'
+DATOS_DEFECTO = RAIZ.parent / 'spanish-paraswimming' / 'datos' / 'resultados.tsv'
 # Alias de la web (fusiones de duplicados): módulo compartido por los tres scrapers.
 sys.path.insert(0, str(RAIZ.parent / 'comun'))
 from alias import Alias  # noqa: E402
+import tiempos  # noqa: E402
 
 WEB = 'https://myparaswim.com'
 API = f'{WEB}/api'
@@ -226,7 +227,7 @@ def nombre_myps(n: dict) -> str:
 
 
 def convertir(m: dict, n: dict) -> tuple[dict | None, str]:
-    """Marca de MyParaSwim -> resultado de tiempos.json. Devuelve (fila, motivo si se descarta)."""
+    """Marca de MyParaSwim -> resultado de resultados.tsv. Devuelve (fila, motivo si se descarta)."""
     estilo = ESTILOS.get(m.get('stroke'))
     piscina = CURSOS.get(m.get('course'))
     if not estilo or not piscina or not m.get('distance_m'):
@@ -303,7 +304,7 @@ def dias_entre(a: str, b: str) -> int | None:
 
 
 class Base:
-    """Lo que ya hay en tiempos.json, indexado para buscar duplicados y nombres."""
+    """Lo que ya hay en resultados.tsv, indexado para buscar duplicados y nombres."""
 
     def __init__(self, resultados: list[dict]):
         self.por_tiempo = defaultdict(list)
@@ -360,18 +361,14 @@ class Base:
         return None
 
 
-# ---------------------------------------------------------------- tiempos.json (mismo formato que salida.js y wps.py)
+# ---------------------------------------------------------------- datos (resultados.tsv + competiciones.json)
 
 def leer_datos(ruta: Path) -> dict:
-    if not ruta.exists():
-        return {'resumen': {}, 'competiciones': [], 'resultados': []}
+    """resultados.tsv + competiciones.json (comun/tiempos.py). Si están dañados, se detiene sin tocarlos."""
     try:
-        datos = json.loads(ruta.read_text(encoding='utf-8'))
-    except json.JSONDecodeError as e:
-        raise SystemExit(f'{ruta} existe pero no es un JSON válido ({e}). No se toca.')
-    if not isinstance(datos.get('competiciones'), list) or not isinstance(datos.get('resultados'), list):
-        raise SystemExit(f'{ruta} no tiene el formato esperado (faltan "competiciones" o "resultados"). No se toca.')
-    return datos
+        return tiempos.leer(ruta)
+    except RuntimeError as e:
+        raise SystemExit(str(e))
 
 
 def resumen(datos: dict) -> dict:
@@ -397,21 +394,15 @@ def resumen(datos: dict) -> dict:
 
 
 def guardar(ruta: Path, datos: dict):
-    """Un elemento por línea y escritura atómica."""
+    """Escritura atómica (temporales + renombrar)."""
     datos['resumen'] = resumen(datos)
-    linea = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
-    texto = ('{\n"resumen": ' + json.dumps(datos['resumen'], ensure_ascii=False, indent=2)
-             + ',\n"competiciones": [\n' + ',\n'.join(map(linea, datos['competiciones']))
-             + '\n],\n"resultados": [\n' + ',\n'.join(map(linea, datos['resultados'])) + '\n]\n}\n')
-    tmp = ruta.with_name(ruta.name + '.tmp')
-    tmp.write_text(texto, encoding='utf-8')
-    tmp.replace(ruta)
+    tiempos.guardar(ruta, datos)
 
 
 # ---------------------------------------------------------------- programa
 
 def argumentos():
-    p = argparse.ArgumentParser(description='Añade a tiempos.json los tiempos de nadadores españoles de MyParaSwim.')
+    p = argparse.ArgumentParser(description='Añade a resultados.tsv los tiempos de nadadores españoles de MyParaSwim.')
     modo = p.add_mutually_exclusive_group()
     modo.add_argument('--update', action='store_true',
                       help='tiempos del año en curso (es lo que se hace si no se indica modo): añade los nuevos; '
@@ -420,13 +411,13 @@ def argumentos():
     modo.add_argument('--anios', nargs='+', type=int, metavar='AÑO', help='solo tiempos de estos años (p. ej. --anios 2024 2025)')
     p.add_argument('--nadador', nargs='+', type=int, metavar='ID', help='solo estos nadadores (id de MyParaSwim/SDMS)')
     p.add_argument('--sin-live', action='store_true', help='descartar los resultados "live" (en directo, no oficiales)')
-    p.add_argument('--datos', default=os.environ.get('DATOS') or str(DATOS_DEFECTO), help='tiempos.json (o variable DATOS)')
+    p.add_argument('--datos', default=os.environ.get('DATOS') or str(DATOS_DEFECTO), help='resultados.tsv (o variable DATOS)')
     p.add_argument('--salida', default=str(RAIZ / 'salida'), help='carpeta del informe (por defecto salida/)')
     p.add_argument('--cache', default=str(RAIZ / 'cache'), help='carpeta de los historiales descargados (por defecto cache/)')
     p.add_argument('--refrescar', action='store_true', help='descargar de nuevo aunque el historial esté en caché')
     p.add_argument('--pausa', type=float, default=3.0, help='segundos mínimos entre peticiones (por defecto 3)')
     p.add_argument('--navegador', action='store_true', help='descargar siempre con Playwright (navegador real)')
-    p.add_argument('--simular', action='store_true', help='no escribir tiempos.json: solo el informe')
+    p.add_argument('--simular', action='store_true', help='no escribir resultados.tsv: solo el informe')
     return p.parse_args()
 
 
@@ -534,7 +525,7 @@ def main():
               f" · descartados: {totales['descartados']} · errores: {totales['errores']}"
               f" · nadadores sin emparejar: {sin_emparejar}")
         print(alias.informe())
-        print(f'Informe: {archivo}' + (' (simulación: tiempos.json no se ha tocado)' if op.simular else ''))
+        print(f'Informe: {archivo}' + (' (simulación: resultados.tsv no se ha tocado)' if op.simular else ''))
     if totales['errores']:
         sys.exit(3)
 

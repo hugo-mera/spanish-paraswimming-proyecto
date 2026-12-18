@@ -1,6 +1,6 @@
 # Scraper de MyParaSwim
 
-Añade a `../spanish-paraswimming/datos/tiempos.json` los tiempos individuales de los **nadadores españoles**
+Añade a `../spanish-paraswimming/datos/resultados.tsv` los tiempos individuales de los **nadadores españoles**
 que tiene https://myparaswim.com: todas sus marcas, no solo la mejor de cada año como el ranking de WPS
 (eliminatorias, finales, piscina de 50 y de 25 m).
 
@@ -13,7 +13,7 @@ Necesita Python 3.10 o superior. Desde esta carpeta:
     .venv/bin/python src/myps.py --update       # actualización: tiempos del año en curso
 
 `--update` lee de nuevo, sin caché, los tiempos del año en curso de los nadadores que han nadado este año.
-Solo **añade**: si un tiempo ya está en `tiempos.json`, no se toca, y si no está, se añade como entrada nueva.
+Solo **añade**: si un tiempo ya está en `resultados.tsv`, no se toca, y si no está, se añade como entrada nueva.
 Nunca borra ni modifica las entradas existentes ni las competiciones; solo se recalcula el `resumen`. Ejecutarlo
 sin opciones hace lo mismo que `--update`. `--update`, `--historico` y `--anios` no se pueden combinar.
 
@@ -22,8 +22,8 @@ Otras opciones (`--help` las muestra todas):
 - `--anios 2024 2025`: solo tiempos de esos años.
 - `--nadador 53790 3847`: solo esos nadadores (id de MyParaSwim, el mismo que el `wps_id` de WPS).
 - `--sin-live`: descarta los resultados "live" (ver abajo).
-- `--simular`: no toca `tiempos.json`; solo genera el informe.
-- `--datos <archivo>` o la variable `DATOS`: otro `tiempos.json`, igual que los otros scrapers y la web.
+- `--simular`: no toca `resultados.tsv`; solo genera el informe.
+- `--datos <archivo>` o la variable `DATOS`: otro `resultados.tsv`, igual que los otros scrapers y la web.
 - `--refrescar`: vuelve a descargar los historiales guardados en caché.
 - `--pausa 3`: segundos mínimos entre peticiones a la web.
 - `--navegador`: descarga siempre con un navegador real (Playwright).
@@ -61,12 +61,12 @@ Un resultado por tiempo, con el mismo formato que los de WPS y estas diferencias
   competiciones (por ahora, Kocaeli 2026). Suelen ser eliminatorias que no están en los oficiales.
   `--sin-live` los descarta.
 - No llevan club, posición ni parciales. Los relevos no se guardan.
-- Nombre: si el nadador ya está en `tiempos.json` con ese `wps_id`, se usa el mismo nombre (el que eligió el scraper
+- Nombre: si el nadador ya está en `resultados.tsv` con ese `wps_id`, se usa el mismo nombre (el que eligió el scraper
   de WPS, emparejado con B-Swim). Si no, se busca por nombre con el mismo criterio que WPS, y si tampoco, se guarda
   el de MyParaSwim (que va sin tildes).
 
 ## Sin duplicados
-No se añade un tiempo si `tiempos.json` ya tiene uno **del mismo nadador, con el mismo tiempo y con una fecha a ±2
+No se añade un tiempo si `resultados.tsv` ya tiene uno **del mismo nadador, con el mismo tiempo y con una fecha a ±2
 días**, venga de B-Swim, de WPS o de una ejecución anterior. El mismo nadador es el mismo `wps_id` o un nombre
 compatible (el mismo criterio que el scraper de WPS). Por eso se puede repetir la ejecución sin problema.
 
@@ -79,11 +79,11 @@ conserva los tiempos de las dos fuentes.
 la entrada con la que coincide y su fuente) o `descartado` (prueba o tiempo que no se ha podido interpretar). Los
 nadadores que no se han podido emparejar llevan la nota "revisar el nombre".
 
-`tiempos.json` se guarda cada 200 tiempos nuevos y al terminar, escribiendo primero un archivo temporal. Si la
+`resultados.tsv` se guarda cada 200 tiempos nuevos y al terminar, escribiendo primero un archivo temporal. Si la
 ejecución se interrumpe (Ctrl+C), se guarda lo leído hasta ese momento y el archivo nunca queda a medias.
 
 ## Alias (duplicados fusionados en la web)
-Antes de comparar y guardar cada resultado se aplican los alias de `datos/alias.json` (junto a `tiempos.json`),
+Antes de comparar y guardar cada resultado se aplican los alias de `datos/alias.json` (junto a `resultados.tsv`),
 que crea el panel de administración al fusionar nadadores, clubs o competiciones: así un duplicado ya fusionado no
 vuelve a aparecer. El código está en `../comun/alias.py`, compartido por los tres scrapers. Al terminar se indica
 cuántos alias se han aplicado. Si `alias.json` está dañado, el scraper se detiene sin tocar nada.

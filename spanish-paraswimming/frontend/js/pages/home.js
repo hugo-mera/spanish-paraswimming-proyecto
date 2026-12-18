@@ -13,7 +13,7 @@ async function cargar() {
       ...competiciones.map((c) => fila(c.nombre, [c.sede, fecha(c.fecha)].filter(Boolean).join(' · '), `${numero.format(c.resultados)} resultados`,
         `pages/competiciones.html?id=${encodeURIComponent(c.id)}`)),
     );
-    if (!competiciones.length) $('competiciones').replaceChildren(fila('Todavía no hay datos', 'Ejecuta el scraper o copia tiempos.json en la carpeta datos.', ''));
+    if (!competiciones.length) $('competiciones').replaceChildren(fila('Todavía no hay datos', 'Ejecuta un scraper para crear los datos (carpeta datos).', ''));
   } catch {
     $('competiciones').replaceChildren(fila('No se han podido cargar los datos', 'Comprueba que el servidor está en marcha.', ''));
   }

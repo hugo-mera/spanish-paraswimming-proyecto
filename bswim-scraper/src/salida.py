@@ -1,6 +1,7 @@
-"""Formato de salida: tiempos.json = resumen + competiciones + resultados (traducción de salida.js).
+"""Formato de salida: resumen + competiciones + resultados (traducción de salida.js). Se guardan en
+resultados.tsv + competiciones.json con comun/tiempos.py.
 
-Cambio respecto a salida.js: antes de añadir un tiempo se comprueba si tiempos.json ya tiene una entrada del mismo
+Cambio respecto a salida.js: antes de añadir un tiempo se comprueba si los datos ya tienen una entrada del mismo
 nadador, con el mismo tiempo y con una fecha a ±2 días (venga de WPS, de MyParaSwim o de otra competición de B-Swim).
 Si la hay, el tiempo no se añade. Es el mismo criterio que usan wps.py y myps.py.
 """
@@ -8,12 +9,15 @@ from __future__ import annotations
 
 import functools
 import hashlib
-import json
 import re
+import sys
 import unicodedata
 from collections import defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / 'comun'))
+import tiempos  # noqa: E402
 
 COLUMNAS = ['fecha_prueba', 'hora_prueba', 'num_prueba', 'prueba', 'sexo', 'distancia', 'estilo', 'relevo', 'categoria',
             'clasificacion', 'posicion', 'nombre', 'clase', 'anio_nacimiento', 'club', 'tiempo', 'tiempo_ms', 'estado',
@@ -54,7 +58,7 @@ def id_de(c: dict) -> str:
 
 
 def clave_resultado(f: dict) -> str:
-    """Identidad de un resultado, igual para una fila recién leída y para una entrada ya guardada en tiempos.json."""
+    """Identidad de un resultado, igual para una fila recién leída y para una entrada ya guardada en los datos."""
     campos = ['num_prueba', 'prueba', 'fecha_prueba', 'hora_prueba', 'nombre', 'anio_nacimiento', 'club', 'tiempo', 'estado']
     return '|'.join(str(f.get(c, '') if f.get(c) is not None else '') for c in campos)
 
@@ -132,14 +136,14 @@ def origen(r: dict, nombres: dict[str, str]) -> str:
     return f"B-Swim: {nombres.get(r.get('competicion'), r.get('competicion', ''))}"
 
 
-# ---------------------------------------------------------------- construir tiempos.json
+# ---------------------------------------------------------------- construir los datos
 
 def _ahora_iso(ahora: datetime) -> str:
     return ahora.astimezone(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00', 'Z')
 
 
 def construir(previo: dict, nuevas: list[dict], incidencias: list, ahora: datetime | None = None) -> dict:
-    """Une lo que ya había en tiempos.json (`previo`, ya en formato de salida) con las competiciones leídas ahora
+    """Une lo que ya había en los datos (`previo`, ya en formato de salida) con las competiciones leídas ahora
     (`nuevas`: { nombre, fecha, sede, piscina_m, piscina_origen?, url, documentos, filas[], completa, motivos[], huellas[],
     duplicados?, reemplaza? }). Una competición con `reemplaza` sustituye a la guardada con ese id y conserva su id.
 
@@ -224,31 +228,12 @@ def construir(previo: dict, nuevas: list[dict], incidencias: list, ahora: dateti
 
 
 def leer_previo(ruta: Path) -> dict:
-    """Lee el tiempos.json anterior. Si existe pero está dañado, se detiene: nunca se sobrescribe lo que no se ha
-    podido leer."""
-    try:
-        texto = ruta.read_text(encoding='utf-8')
-    except FileNotFoundError:
-        return vacio()
-    try:
-        datos = json.loads(texto)
-    except json.JSONDecodeError as e:
-        raise RuntimeError(f'{ruta} existe pero no es un JSON válido ({e}). No se toca: arréglalo o usa --desde-cero.')
-    if not isinstance(datos, dict) or not isinstance(datos.get('competiciones'), list) or not isinstance(datos.get('resultados'), list):
-        raise RuntimeError(f'{ruta} no tiene el formato esperado (faltan "competiciones" o "resultados"). No se toca: usa --desde-cero.')
+    """Lee los datos anteriores (resultados.tsv + competiciones.json). Si existen pero están dañados, se detiene:
+    nunca se sobrescribe lo que no se ha podido leer."""
+    datos = tiempos.leer(ruta)
     return {'competiciones': datos['competiciones'], 'resultados': datos['resultados']}
 
 
-def serializar(datos: dict) -> str:
-    """JSON válido, con una competición o un resultado por línea (legible y sin sangrías que engorden el archivo)."""
-    linea = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
-    return ('{\n"resumen": ' + json.dumps(datos['resumen'], ensure_ascii=False, indent=2)
-            + ',\n"competiciones": [\n' + ',\n'.join(map(linea, datos['competiciones']))
-            + '\n],\n"resultados": [\n' + ',\n'.join(map(linea, datos['resultados'])) + '\n]\n}\n')
-
-
-def guardar_json(ruta: Path, datos: dict):
-    """Se escribe a un archivo temporal y se renombra: una interrupción nunca deja el JSON a medias."""
-    tmp = ruta.with_name(ruta.name + '.tmp')
-    tmp.write_text(serializar(datos), encoding='utf-8')
-    tmp.replace(ruta)
+def guardar_datos(ruta: Path, datos: dict):
+    """Escritura atómica (temporales + renombrar): una interrupción nunca deja los datos a medias."""
+    tiempos.guardar(ruta, datos)

@@ -1,6 +1,6 @@
 # Scraper de los rankings de World Para Swimming
 
-Añade a `../spanish-paraswimming/datos/tiempos.json` los tiempos individuales de los **nadadores españoles**
+Añade a `../spanish-paraswimming/datos/resultados.tsv` los tiempos individuales de los **nadadores españoles**
 (NPC = ESP) que aparecen en los rankings oficiales de WPS: todas las pruebas, todas las clases, piscina de 50 y de 25 m.
 
 Necesita Python 3.10 o superior. Desde esta carpeta:
@@ -12,7 +12,7 @@ Necesita Python 3.10 o superior. Desde esta carpeta:
     .venv/bin/python src/wps.py --update        # actualización: ranking del año en curso
 
 `--update` descarga siempre de nuevo el ranking del año en curso (sin usar la caché), en las dos piscinas.
-Solo **añade**: si un tiempo del ranking ya está en `tiempos.json`, no se toca, y si no está, se añade como entrada
+Solo **añade**: si un tiempo del ranking ya está en `resultados.tsv`, no se toca, y si no está, se añade como entrada
 nueva. Nunca borra ni modifica las entradas existentes ni las competiciones; solo se recalcula el `resumen`. Si no
 hay tiempos nuevos, el archivo no se reescribe. Ejecutarlo sin opciones hace lo mismo que `--update`.
 `--update`, `--historico` y `--anios` no se pueden combinar.
@@ -21,8 +21,8 @@ Otras opciones (`--help` las muestra todas):
 
 - `--anios 2024 2025`: solo esos años.
 - `--piscina 50` / `--piscina 25`: solo una piscina (por defecto, ambas).
-- `--simular`: no toca `tiempos.json`; solo genera el informe.
-- `--datos <archivo>` o la variable `DATOS`: otro `tiempos.json`, igual que el scraper de B-Swim y la web.
+- `--simular`: no toca `resultados.tsv`; solo genera el informe.
+- `--datos <archivo>` o la variable `DATOS`: otro `resultados.tsv`, igual que el scraper de B-Swim y la web.
 - `--refrescar`: vuelve a descargar los años ya guardados en caché.
 - `--pausa 4`: segundos mínimos entre peticiones a la web.
 - `--navegador`: descarga siempre con un navegador real (Playwright).
@@ -56,7 +56,7 @@ Un resultado por tiempo, con el mismo formato que los de B-Swim y estas diferenc
   Si no, se guarda el nombre de WPS.
 
 ## Sin duplicados
-No se añade un tiempo si `tiempos.json` ya tiene uno **del mismo nadador, con el mismo tiempo y con una fecha a ±2
+No se añade un tiempo si `resultados.tsv` ya tiene uno **del mismo nadador, con el mismo tiempo y con una fecha a ±2
 días**, venga de B-Swim, de MyParaSwim o de una ejecución anterior. Por eso se puede repetir la ejecución sin problema.
 
 El scraper de B-Swim aplica el mismo criterio en sentido contrario. Si una competición nueva de B-Swim trae un tiempo
@@ -68,11 +68,11 @@ que ya había entrado desde WPS (o MyParaSwim), se queda con el de B-Swim, que t
 este caso con la entrada con la que coincide. Para comprobar los emparejamientos de nombre, compara las columnas
 `nombre_wps` y `nombre`. Los nadadores que no se han podido emparejar llevan la nota "revisar el nombre".
 
-`tiempos.json` se guarda tras cada ranking leído, escribiendo primero un archivo temporal. Si la ejecución se
+`resultados.tsv` se guarda tras cada ranking leído, escribiendo primero un archivo temporal. Si la ejecución se
 interrumpe, se conserva lo leído hasta ese momento y el archivo nunca queda a medias.
 
 ## Alias (duplicados fusionados en la web)
-Antes de comparar y guardar cada resultado se aplican los alias de `datos/alias.json` (junto a `tiempos.json`),
+Antes de comparar y guardar cada resultado se aplican los alias de `datos/alias.json` (junto a `resultados.tsv`),
 que crea el panel de administración al fusionar nadadores, clubs o competiciones: así un duplicado ya fusionado no
 vuelve a aparecer. El código está en `../comun/alias.py`, compartido por los tres scrapers. Al terminar se indica
 cuántos alias se han aplicado. Si `alias.json` está dañado, el scraper se detiene sin tocar nada.

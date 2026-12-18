@@ -4,8 +4,8 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { detalleCompeticion, listaCompeticiones } from '../src/competiciones.js';
-import { brutos, datos } from '../src/data.js';
-import { perfilesPublicos } from '../src/perfiles.js';
+import { datos } from '../src/data.js';
+import { resultadosPublicos } from '../src/publico.js';
 
 const raiz = (ruta) => fileURLToPath(new URL(`../../${ruta}`, import.meta.url));
 const DIST = raiz('dist');
@@ -27,7 +27,7 @@ mkdirSync(`${DIST}/api/competiciones`, { recursive: true });
 const resumen = datos();
 guarda('summary', resumen.totales);
 guarda('competitions', resumen.competiciones.slice(0, 200));
-guarda('results', { ...brutos(), perfiles: perfilesPublicos() });
+guarda('results', resultadosPublicos()); // formato compacto por columnas (publico.js)
 
 const lista = listaCompeticiones();
 guarda('competiciones', lista);

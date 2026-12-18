@@ -2,7 +2,7 @@
 
 Los crea el panel de administración de la web al fusionar duplicados ("MIJAS" -> "CN Mijas"). Cada scraper los
 aplica a los resultados nuevos antes de compararlos y guardarlos, para que un duplicado ya fusionado no vuelva a
-aparecer. alias.json está junto a tiempos.json (misma carpeta que --datos / DATOS).
+aparecer. alias.json está junto a resultados.tsv (misma carpeta que --datos / DATOS).
 
 Las claves se calculan igual que en la web (backend/src/indice.js y entradas.js):
 - nadador: palabras del nombre sin tildes, en minúsculas y ordenadas ("LUQUE, Miguel" == "Miguel LUQUE");

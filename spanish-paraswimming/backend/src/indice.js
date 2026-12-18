@@ -1,4 +1,4 @@
-// Índices de tiempos.json para el panel: nadadores, clubs y competiciones.
+// Índices de resultados.tsv para el panel: nadadores, clubs y competiciones.
 // Se recalculan solo cuando cambia el archivo (brutos() devuelve entonces otro objeto).
 import { brutos } from './data.js';
 import { claveNadador, sinTildes } from './entradas.js';

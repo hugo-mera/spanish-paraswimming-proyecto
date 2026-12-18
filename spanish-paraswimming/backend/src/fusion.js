@@ -198,7 +198,7 @@ export function candidatos(tipo, idx, descartes) {
 const repetido = (r) => [r.nombre, r.anio_nacimiento, r.relevo, r.distancia, r.estilo, r.tiempo, r.estado, r.fecha_prueba, r.num_prueba].join('|');
 
 /**
- * Aplica la fusión a tiempos.json (`json`, ya leído del disco): `origen` desaparece y pasa a ser `destino`.
+ * Aplica la fusión a resultados.tsv (`json`, ya leído del disco): `origen` desaparece y pasa a ser `destino`.
  * Devuelve { cambiados, repetidos, alias: { clave, de, a, id? } } con el alias que hay que guardar.
  * Lanza un Error con mensaje para el administrador si la fusión no tiene sentido.
  */

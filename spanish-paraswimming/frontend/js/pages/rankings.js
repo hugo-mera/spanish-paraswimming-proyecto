@@ -426,11 +426,11 @@
   }
 
   function cargaDatos() {
-    if (window.DATOS) return Promise.resolve(window.DATOS);
+    if (window.DATOS) return Promise.resolve(expandeResultados(window.DATOS));
     return fetch(URL_DATOS).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
-    });
+    }).then(expandeResultados); // formato compacto: js/datos-compactos.js
   }
 
   function init() {
@@ -465,7 +465,7 @@
       estado.clases = op.clases;
       $('rk-resumen').textContent = estado.filas.length
         ? new Intl.NumberFormat('es-ES').format(estado.filas.length) + ' tiempos válidos en la base de datos.'
-        : 'Todavía no hay datos. Ejecuta el scraper o copia tiempos.json en la carpeta datos.';
+        : 'Todavía no hay datos. Ejecuta un scraper para crear los datos (carpeta datos).';
       cambiaFiltro(); // rellena las clases según la prueba por defecto y pinta
     }).catch(function () {
       $('rk-resumen').textContent = '';

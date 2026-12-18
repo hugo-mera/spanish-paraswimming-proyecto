@@ -53,7 +53,7 @@ export const SCRAPERS = {
 
 const CODIGOS = { 0: 'Terminado correctamente.', 3: 'Terminado, pero alguna descarga ha fallado (revisa la salida).' };
 
-// Una sola ejecución a la vez: todos escriben el mismo tiempos.json.
+// Una sola ejecución a la vez: todos escriben el mismo resultados.tsv.
 let actual = null;   // { id, modo, simular, inicio, proceso, lineas, deteniendo }
 let ultima = null;   // la última ejecución terminada (sin el proceso)
 
@@ -82,7 +82,7 @@ export function ejecutar(id, modo, simular) {
     cwd: join(PROYECTO, s.carpeta),
     shell: false,
     stdio: ['ignore', 'pipe', 'pipe'],
-    // Mismo tiempos.json que lee la web (respeta la variable DATOS).
+    // Mismo resultados.tsv que lee la web (respeta la variable DATOS).
     env: { ...process.env, DATOS: resolve(ARCHIVO), PYTHONUNBUFFERED: '1', PYTHONIOENCODING: 'utf-8' },
   });
   ejecucion.proceso = proceso;

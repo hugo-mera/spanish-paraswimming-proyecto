@@ -1,5 +1,5 @@
-// Archivos JSON pequeños junto a tiempos.json (solicitudes, alias, perfiles): lectura, cola de cambios
-// y escritura atómica (temporal + renombrar), igual que tiempos.json.
+// Archivos JSON pequeños junto a resultados.tsv (solicitudes, alias, perfiles): lectura, cola de cambios
+// y escritura atómica (temporal + renombrar), igual que los datos de tiempos.
 import { existsSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { ARCHIVO } from './data.js';

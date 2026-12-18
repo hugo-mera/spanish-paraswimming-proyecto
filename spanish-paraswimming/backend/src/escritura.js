@@ -1,11 +1,11 @@
-// Escritura de tiempos.json desde el panel, compartida por todas las rutas que cambian datos.
+// Escritura de resultados.tsv desde el panel, compartida por todas las rutas que cambian datos.
 import { modificar } from './data.js';
 import { enMarcha } from './scrapers.js';
 
 export class NoEncontrada extends Error {}
 export class Conflicto extends Error {} // el mensaje se muestra tal cual al administrador
 
-/** Aplica `cambio` a tiempos.json y, si sale bien, `despues(respuesta)` (p. ej., guardar un alias). */
+/** Aplica `cambio` a resultados.tsv y, si sale bien, `despues(respuesta)` (p. ej., guardar un alias). */
 export async function escribir(res, cambio, despues) {
   // El scraper guardaría al terminar su copia del archivo y se perdería este cambio.
   if (enMarcha()) return res.status(409).json({ error: 'Hay un scraper en marcha. Espera a que termine para guardar cambios.' });

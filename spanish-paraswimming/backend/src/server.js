@@ -2,8 +2,8 @@ import express from 'express';
 import { fileURLToPath } from 'node:url';
 import admin from './admin.js';
 import { detalleCompeticion, listaCompeticiones } from './competiciones.js';
-import { brutos, datos } from './data.js';
-import { perfilesPublicos } from './perfiles.js';
+import { datos } from './data.js';
+import { resultadosPublicos } from './publico.js';
 
 const app = express();
 const PUERTO = process.env.PORT ?? 3000;
@@ -43,7 +43,7 @@ app.get('/api/competiciones/:id', (req, res) => {
 
 // Resultados completos para la página de rankings (el filtrado se hace en el navegador).
 // Con los perfiles públicos (nacionalidad e historial de clases) para la ficha y el filtro de nacionalidad.
-app.get('/api/results', (_req, res) => res.json({ ...brutos(), perfiles: perfilesPublicos() }));
+app.get('/api/results', (_req, res) => res.json(resultadosPublicos()));
 
 app.use(express.static(fileURLToPath(new URL('../../frontend', import.meta.url))));
 

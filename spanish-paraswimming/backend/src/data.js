@@ -1,10 +1,13 @@
-// Lee el tiempos.json del scraper y lo resume. Cuando haya base de datos, solo cambia este archivo.
-import { appendFileSync, existsSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+// Lee los datos de los scrapers (resultados.tsv + competiciones.json, ver formato.js) y los resume.
+// Cuando haya base de datos, solo cambia este archivo.
+import { appendFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { huella, leerTiempos, rutaCompeticiones, serializarTiempos } from './formato.js';
 
-// Un único archivo: el que escribe el scraper (o la variable DATOS, que el scraper también respeta).
-export const ARCHIVO = process.env.DATOS || fileURLToPath(new URL('../../datos/tiempos.json', import.meta.url));
+// resultados.tsv: el que escriben los scrapers (o la variable DATOS, que los scrapers también respetan).
+// competiciones.json, alias.json, perfiles.json, etc. están en la misma carpeta.
+export const ARCHIVO = process.env.DATOS || fileURLToPath(new URL('../../datos/resultados.tsv', import.meta.url));
 
 export const normalizar = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
@@ -42,19 +45,18 @@ function resumir({ competiciones = [], resultados = [] }) {
 const BRUTOS_VACIO = { competiciones: [], resultados: [] };
 let cache = { clave: null, datos: VACIO, brutos: BRUTOS_VACIO };
 
-/** Se vuelve a leer el JSON solo si ha cambiado: no hace falta reiniciar el servidor. */
+/** Se vuelven a leer los datos solo si han cambiado: no hace falta reiniciar el servidor. */
 function cargar() {
   const archivo = ARCHIVO;
-  if (!existsSync(archivo)) return { datos: VACIO, brutos: BRUTOS_VACIO };
-  const { mtimeMs, size } = statSync(archivo);
-  const clave = `${archivo}|${mtimeMs}|${size}`;
+  const clave = huella(archivo);
+  if (!clave) return { datos: VACIO, brutos: BRUTOS_VACIO };
   if (clave !== cache.clave) {
     try {
-      const json = JSON.parse(readFileSync(archivo, 'utf8'));
+      const json = leerTiempos(archivo);
       const brutos = { competiciones: json.competiciones ?? [], resultados: json.resultados ?? [] };
       cache = { clave, datos: resumir(json), brutos };
     } catch (e) {
-      // Un JSON a medias o corrupto no tumba la web: se conservan los últimos datos buenos.
+      // Unos datos a medias o corruptos no tumban la web: se conservan los últimos datos buenos.
       console.error(`No se puede leer ${archivo}: ${e.message}`);
       cache = { ...cache, clave };
     }
@@ -93,32 +95,25 @@ function resumen({ resumen: previo = {}, competiciones, resultados }) {
   };
 }
 
-/** Mismo formato que los scrapers: un elemento por línea. */
-function serializar({ resumen, competiciones, resultados }) {
-  const lineas = (a) => a.map((x) => JSON.stringify(x)).join(',\n');
-  return `{\n"resumen": ${JSON.stringify(resumen, null, 2)},\n"competiciones": [\n${lineas(competiciones)}\n],\n"resultados": [\n${lineas(resultados)}\n]\n}\n`;
-}
-
 let cola = Promise.resolve();
 
 /**
- * Cambia tiempos.json de forma segura: lee siempre la versión del disco (no la caché), aplica `cambio`,
+ * Cambia los datos de forma segura: lee siempre la versión del disco (no la caché), aplica `cambio`,
  * escribe a un temporal y renombra (nunca queda a medias) y anota el cambio en el registro.
  * Los cambios se aplican de uno en uno. `cambio(json)` modifica json.resultados y devuelve
  * { respuesta, registro }; si lanza un error, no se escribe nada.
  */
 export function modificar(cambio) {
   const tarea = cola.then(() => {
-    let json = { resumen: {}, competiciones: [], resultados: [] };
-    if (existsSync(ARCHIVO)) {
-      json = JSON.parse(readFileSync(ARCHIVO, 'utf8')); // si está dañado, se lanza y no se toca
-      if (!Array.isArray(json?.competiciones) || !Array.isArray(json?.resultados)) throw new Error(`${ARCHIVO} no tiene el formato esperado.`);
-    }
+    const json = leerTiempos(ARCHIVO); // si está dañado, se lanza y no se toca
     const { respuesta, registro } = cambio(json);
     json.resumen = resumen(json);
-    const tmp = `${ARCHIVO}.admin.tmp`;
-    writeFileSync(tmp, serializar(json));
-    renameSync(tmp, ARCHIVO);
+    const textos = serializarTiempos(json); // si algún valor no cabe en el TSV, se lanza y no se toca
+    for (const [destino, texto] of [[ARCHIVO, textos.tsv], [rutaCompeticiones(ARCHIVO), textos.competiciones]]) {
+      const tmp = `${destino}.admin.tmp`;
+      writeFileSync(tmp, texto);
+      renameSync(tmp, destino);
+    }
     appendFileSync(REGISTRO, `${JSON.stringify({ fecha: new Date().toISOString(), ...registro })}\n`);
     return respuesta;
   });

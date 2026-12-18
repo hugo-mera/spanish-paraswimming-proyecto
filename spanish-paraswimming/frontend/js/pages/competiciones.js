@@ -343,7 +343,7 @@
       });
       $('cp-resumen').textContent = lista.length
         ? numero.format(lista.length) + ' competiciones con sus resultados completos.'
-        : 'Todavía no hay datos. Ejecuta el scraper o copia tiempos.json en la carpeta datos.';
+        : 'Todavía no hay datos. Ejecuta un scraper para crear los datos (carpeta datos).';
       if (!new URLSearchParams(location.search).has('id')) muestraSegunUrl(); // la URL puede haber cambiado
     }).catch(function () {
       $('cp-resumen').textContent = '';
