@@ -1,25 +1,25 @@
 {
 "resumen": {
-  "generado": "2026-12-16T13:42:05.499Z",
-  "competiciones": 82,
+  "generado": "2026-12-18T12:14:42.732Z",
+  "competiciones": 110,
   "incompletas": 0,
-  "nadadores": 2789,
-  "resultados": 41110,
+  "nadadores": 3226,
+  "resultados": 49227,
   "fechas": {
-    "desde": "2023-06-15",
+    "desde": "2022-10-23",
     "hasta": "2026-12-12"
   },
   "por_estado": {
-    "OK": 39263,
-    "WDR": 719,
-    "DSQ": 633,
-    "NP": 173,
-    "EXH": 187,
-    "DNS": 28,
-    "BAJA": 105,
-    "DNF": 2
+    "OK": 46651,
+    "WDR": 1042,
+    "DSQ": 897,
+    "NP": 177,
+    "EXH": 276,
+    "DNS": 74,
+    "BAJA": 107,
+    "DNF": 3
   },
-  "incidencias": 25
+  "incidencias": 2276
 },
 "competiciones": [
 {"id":"2026-12-12-1390f9","nombre":"6a Jornada Liga AXA & XIII Open Internacional Mareastur Natación Adaptada","fecha":"2026-12-12","sede":"Oviedo","piscina_m":"50","url":"Resultados_v1.pdf","documentos":["pdf_resultados/Resultados_v1.pdf"],"resultados":559,"piscina_origen":"usuario"},
@@ -103,6 +103,34 @@
 {"id":"2023-11-18-9b46a0","nombre":"VI JORNADA LIGA NACIONAL AXA & XXVIII CAMPEONATO DE ANDALUCÍA","fecha":"2023-11-18","sede":"Cádiz","piscina_m":"25","piscina_origen":"usuario","url":"Resultados_v1 (16).pdf","documentos":["pdf_res/Resultados_v1 (16).pdf"],"resultados":312,"completa":true,"huellas":["2598176abb4c46019bcd8c146803e711838e02c0"]},
 {"id":"2023-09-30-74b308","nombre":"2 JORNADA DE LA LIGA DE OTOÑO & 3 JORNADA DE LA LIGA FEMENINA DE NATACIÓN FEDICV","fecha":"2023-09-30","sede":"Alicante","piscina_m":"50","url":"Resultados_v1 (17).pdf","documentos":["pdf_res/Resultados_v1 (17).pdf"],"resultados":129,"completa":true,"huellas":["7c5b9c932a0c9902b61782356945bcd6f869e802"]},
 {"id":"2023-09-17-8e3efe","nombre":"I JORNADA DE LA LIGA DE OTOÑO & 2 JORNADA DE LA LIGA FEMENINA DE NATACIÓN FEDICV","fecha":"2023-09-17","sede":"Onda","piscina_m":"25","url":"Resultados_v1 (18).pdf","documentos":["pdf_res/Resultados_v1 (18).pdf"],"resultados":128,"completa":true,"huellas":["dd2c0efa489975acbd662cff64debeb0a1d5a292"]},
-{"id":"2023-06-15-a7f71f","nombre":"Campeonato de España Absoluto por Clubes de Natación Adaptada 2024","fecha":"2023-06-15","sede":"Terrassa","piscina_m":"50","url":"Resultados_v1 (4).pdf","documentos":["pdf_res/Resultados_v1 (4).pdf"],"resultados":652,"completa":true,"huellas":["3d86ceef205b4f0e3c2d9272f7dd4919da8ac8fe"]}
+{"id":"2023-07-16-9431b8","nombre":"II OPEN NATACIÓ ADAPTADA “CIUTAT DE VILA-REAL”","fecha":"2023-07-16","sede":"Vila-Real","piscina_m":"50","url":"Resultados_v1.pdf","documentos":["pdf_res/Resultados_v1.pdf"],"resultados":87,"completa":true,"huellas":["bd1c3d203ee641bf026eee49b16d6d488f5d4087"]},
+{"id":"2023-07-15-b946c5","nombre":"Campionat de Catalunya d'Estiu Open Natació Adaptada 2023","fecha":"2023-07-15","sede":"Mataró","piscina_m":"50","url":"Resultats_v1.pdf","documentos":["pdf_res/Resultats_v1.pdf"],"resultados":227,"completa":true,"huellas":["dbfdacc272cf152b0c5dcf9c21e801f418b2e8e7"]},
+{"id":"2023-07-01-dd6ec0","nombre":"OPEN INTERNACIONAL DE NATACIÓN INCLUSIVA COMUNIDAD DE MADRID","fecha":"2023-07-01","sede":"Madrid","piscina_m":"50","url":"Resultados_v1 (1).pdf","documentos":["pdf_res/Resultados_v1 (1).pdf"],"resultados":267,"completa":true,"huellas":["268bca1acbb27c9695ae1e37c9b444512390151f"]},
+{"id":"2023-06-24-50a68e","nombre":"Campeonato de España Absoluto por Clubes de Natación Adaptada 2023","fecha":"2023-06-24","sede":"Cádiz","piscina_m":"50","url":"Resultados_v1 (2).pdf","documentos":["pdf_res/Resultados_v1 (2).pdf"],"resultados":590,"completa":true,"huellas":["2b9787e3d9efd0203bfdfb1d94a8f1e52c1aa76f"]},
+{"id":"2023-06-15-a7f71f","nombre":"Campeonato de España Absoluto por Clubes de Natación Adaptada 2024","fecha":"2023-06-15","sede":"Terrassa","piscina_m":"50","url":"Resultados_v1 (4).pdf","documentos":["pdf_res/Resultados_v1 (4).pdf"],"resultados":652,"completa":true,"huellas":["3d86ceef205b4f0e3c2d9272f7dd4919da8ac8fe"]},
+{"id":"2023-06-04-b4c77e","nombre":"Cto de Bizkaia de Natación Adaptada de Verano 2023","fecha":"2023-06-04","sede":"Erandio","piscina_m":"25","url":"Resultados_v1 (3).pdf","documentos":["pdf_res/Resultados_v1 (3).pdf"],"resultados":96,"completa":true,"huellas":["1c5ba6aa51e718f40f0a8feaa32f66f7c6355c48"]},
+{"id":"2023-06-03-671a83","nombre":"Lliga Catalana de Natació Adaptada 2022-2023","fecha":"2023-06-03","sede":"Martorell","piscina_m":"25","url":"Resultats_v1 (1).pdf","documentos":["pdf_res/Resultats_v1 (1).pdf"],"resultados":170,"completa":true,"huellas":["e7b375858ac448173dd396be4494d7c0a640f9fd"]},
+{"id":"2023-05-30-059157","nombre":"Cto España FEDDI 2023 Selecciones Autonomicas","fecha":"2023-05-30","sede":"Torre-Pacheco","piscina_m":"25","url":"Resultados_v1 (4).pdf","documentos":["pdf_res/Resultados_v1 (4).pdf"],"resultados":320,"completa":true,"huellas":["0e22976f814a79cdcae54b55ba5124f001cc923c"]},
+{"id":"2023-04-29-987e43","nombre":"IV Jornada Liga AXA Natación Paralimpica XI Open Internacional de Castilla y León de Natación Adaptada","fecha":"2023-04-29","sede":"Valladolid","piscina_m":"50","url":"Resultados_v1 (6).pdf","documentos":["pdf_res/Resultados_v1 (6).pdf"],"resultados":384,"completa":true,"huellas":["9928a6c06862b1495a5e5470069c302402d64830"]},
+{"id":"2023-04-22-df27e9","nombre":"Open Comunitat Valenciana 2023 - 41 Jocs Esportius - Campionat Autonomic FEDI-CV","fecha":"2023-04-22","sede":"Castellón","piscina_m":"50","url":"Resultados_v1 (7).pdf","documentos":["pdf_res/Resultados_v1 (7).pdf"],"resultados":347,"completa":true,"huellas":["fec81218b309168e0e1d103fffefd95efea0f263"]},
+{"id":"2023-04-22-671a83","nombre":"Lliga Catalana de Natació Adaptada 2022-2023","fecha":"2023-04-22","sede":"Terrassa","piscina_m":"25","url":"Resultats_v1 (2).pdf","documentos":["pdf_res/Resultats_v1 (2).pdf"],"resultados":174,"completa":true,"huellas":["5bd579539e0324d6126ddeb3024f78ef022bc9e6"]},
+{"id":"2023-04-01-c1de73","nombre":"Liga Vasca de Natación Adaptada 2023","fecha":"2023-04-01","sede":"Erandio","piscina_m":"25","url":"Resultados_v1 (5).pdf","documentos":["pdf_res/Resultados_v1 (5).pdf"],"resultados":317,"completa":true,"huellas":["fc6efb1037d5dbaf51a56f106783aebdbc4d2d78"]},
+{"id":"2023-04-01-c1de73-2","nombre":"Liga Vasca de Natación Adaptada 2023","fecha":"2023-04-01","sede":"Azpeitia","piscina_m":"25","url":"Resultados_v1 (8).pdf","documentos":["pdf_res/Resultados_v1 (8).pdf"],"resultados":29,"completa":true,"huellas":["75f7dd7aaa8ab390956c08dc9bea5951a0d73050"]},
+{"id":"2023-03-25-08e55d","nombre":"Campeonato de España Absoluto por Comunidades Autónomas de Natación Adaptada 2023","fecha":"2023-03-25","sede":"Madrid","piscina_m":"50","url":"Resultados_v1 (9).pdf","documentos":["pdf_res/Resultados_v1 (9).pdf"],"resultados":563,"completa":true,"huellas":["ecc450e586168f02883fc0b5b283ffb8c17b43dc"]},
+{"id":"2023-03-09-ee6d2d","nombre":"Campeonato de España de Natación - FEDDI 2023","fecha":"2023-03-09","sede":"Torrevieja","piscina_m":"50","url":"Resultados_v1 (10).pdf","documentos":["pdf_res/Resultados_v1 (10).pdf"],"resultados":1189,"completa":true,"huellas":["377c36898644c74e152854f1ad379b2fea7d002a"]},
+{"id":"2023-03-05-2c5419","nombre":"Campionat de Catalunya d'Hivern Open Natació Adaptada 2023","fecha":"2023-03-05","sede":"Terrassa","piscina_m":"50","url":"Resultats_v1 (3).pdf","documentos":["pdf_res/Resultats_v1 (3).pdf"],"resultados":278,"completa":true,"huellas":["e88b39c8e775c68ae2e00d43556727d871f30758"]},
+{"id":"2023-02-25-c0cd1e","nombre":"I GRAN PREMIO DE NATACIÓN INCLUSIVA - GALDAKAO","fecha":"2023-02-25","sede":"Galdakao","piscina_m":"25","url":"Resultados_v1 (11).pdf","documentos":["pdf_res/Resultados_v1 (11).pdf"],"resultados":101,"completa":true,"huellas":["a8055ec766ae01fd9e21f1f1fc1d5f53a1a010bb"]},
+{"id":"2023-02-25-1112a0","nombre":"2da JORNADA LIGA AXA & IV OPEN NACIONAL DE NATACIÓN ADAPTADA","fecha":"2023-02-25","sede":"Palma","piscina_m":"50","url":"Resultats_v1 (4).pdf","documentos":["pdf_res/Resultats_v1 (4).pdf"],"resultados":236,"completa":true,"huellas":["89179b5ab49b98a9eefc71c6d4e648b3b03eaab3"]},
+{"id":"2023-02-24-1f4b13","nombre":"Cto. de España por SSAA / Natación Inclusiva - CSD","fecha":"2023-02-24","sede":"Oviedo","piscina_m":"25","url":"Resultados_v1 (12).pdf","documentos":["pdf_res/Resultados_v1 (12).pdf"],"resultados":0,"completa":true,"huellas":["2e7e56d417669386b428110d9d7ee76eee638811"]},
+{"id":"2023-02-18-05f4cc","nombre":"V OPEN NACIONAL INCLUSIVO DE NATACIÓN ADAPTADA & IV CTO. REGIONAL","fecha":"2023-02-18","sede":"Valdepeñas","piscina_m":"25","url":"Resultados_v1 (13).pdf","documentos":["pdf_res/Resultados_v1 (13).pdf"],"resultados":157,"completa":true,"huellas":["deb213bb16aac664bb10fd70215b05a53a831503"]},
+{"id":"2023-02-11-87de45","nombre":"1 - 1ª Sessió - Eliminatòries 11/02/2023 - 9:30","fecha":"2023-02-11","sede":"Barcelona","piscina_m":"50","url":"Resultats_v1 (5).pdf","documentos":["pdf_res/Resultats_v1 (5).pdf"],"resultados":525,"completa":true,"huellas":["f261b7b6a83e4403d70e956979615ef8ba1bcacd"]},
+{"id":"2023-02-05-50fdf3","nombre":"Campeonato de Euskadi de Natación Adaptada 2022-2023","fecha":"2023-02-05","sede":"","piscina_m":"50","url":"Resultados_v1 (14).pdf","documentos":["pdf_res/Resultados_v1 (14).pdf"],"resultados":195,"completa":true,"huellas":["8eedd203c0b601ec6a686e611edad936fdf4a9b9"]},
+{"id":"2023-01-28-ea77ba","nombre":"Campeonato de España AXA de Natación de Jóvenes 2023","fecha":"2023-01-28","sede":"Valdemoro","piscina_m":"25","url":"Resultados_v1 (15).pdf","documentos":["pdf_res/Resultados_v1 (15).pdf"],"resultados":416,"completa":true,"huellas":["441f916fdd67d08b0750aa7f627d0a2110eb2cee"]},
+{"id":"2023-01-21-671a83","nombre":"Lliga Catalana de Natació Adaptada 2022-2023","fecha":"2023-01-21","sede":"Martorell","piscina_m":"25","url":"Resultats_v1 (6).pdf","documentos":["pdf_res/Resultats_v1 (6).pdf"],"resultados":172,"completa":true,"huellas":["aea48c47d19117e7471ec5f24790de8ef97c867d"]},
+{"id":"2022-12-17-fef703","nombre":"IX Open Internacional Mareastur Natación Adaptada","fecha":"2022-12-17","sede":"Oviedo","piscina_m":"50","url":"Resultados_v0.pdf","documentos":["pdf_res/Resultados_v0.pdf"],"resultados":458,"completa":true,"huellas":["b5076d37684d5b9267cc4bc326ecc08f42c76bae"]},
+{"id":"2022-11-26-f0980a","nombre":"Cto de Bizkaia de Natación Adaptada 2022","fecha":"2022-11-26","sede":"Erandio","piscina_m":"25","url":"Resultados_v1 (16).pdf","documentos":["pdf_res/Resultados_v1 (16).pdf"],"resultados":90,"completa":true,"huellas":["eb97e0c256e60bdbb70d0bea1f4293da6d602adc"]},
+{"id":"2022-11-19-15f33b","nombre":"4a JORNADA DE LIGA FUNDACIÓN AXA Y CAMPEONATO DE ANDALUCÍA DE NATACIÓN ADAPTADA","fecha":"2022-11-19","sede":"Cádiz","piscina_m":"50","url":"Resultados_v1 (17).pdf","documentos":["pdf_res/Resultados_v1 (17).pdf"],"resultados":428,"completa":true,"huellas":["732030014f326b47cba788d17c10fc57a5346661"]},
+{"id":"2022-11-13-671a83","nombre":"Lliga Catalana de Natació Adaptada 2022-2023","fecha":"2022-11-13","sede":"Mataró","piscina_m":"25","url":"Resultats_v1 (7).pdf","documentos":["pdf_res/Resultats_v1 (7).pdf"],"resultados":167,"completa":true,"huellas":["f65d168b576b4210a45965818cd897560a712115"]},
+{"id":"2022-10-23-dceedc","nombre":"Liga Bizkaina de Natación Adaptada 2022","fecha":"2022-10-23","sede":"Getxo","piscina_m":"25","url":"Resultados_v1 (18).pdf","documentos":["pdf_res/Resultados_v1 (18).pdf"],"resultados":134,"completa":true,"huellas":["83481e1dd937e2767ff5aae4df99625e5f9005ea"]}
 ]
 }

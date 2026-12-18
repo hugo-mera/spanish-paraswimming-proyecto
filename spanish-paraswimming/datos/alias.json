@@ -215,9 +215,664 @@
    "de": "Nekane, CELAYA PUJOL",
    "a": "Nekane Eunate, CELAYA PUJOL",
    "fecha": "2026-12-16T13:42:05.597Z"
+  },
+  {
+   "clave": "ceballos de gutierrez leandro m",
+   "de": "M* Leandro GUTIERREZ DE CEBALLOS",
+   "a": "M., GUTIERREZ DE CEBALLOS",
+   "fecha": "2026-12-18T11:51:51.897Z"
+  },
+  {
+   "clave": "angel garcia guerrra miguel",
+   "de": "Miguel Ángel, GUERRRA GARCÍA",
+   "a": "Miguel Ángel, GUERRA GARCÍA",
+   "fecha": "2026-12-18T11:52:04.590Z"
+  },
+  {
+   "clave": "alonso blanco raul",
+   "de": "Raúl, ALONSO BLANCO",
+   "a": "Raul D. ALONSO BLANCO",
+   "fecha": "2026-12-18T11:52:09.829Z"
+  },
+  {
+   "clave": "diaz gonzalo tordesillas",
+   "de": "DIAZ TORDESILLAS, Gonzalo",
+   "a": "Gonzalo, DIAZ TORRECILLAS",
+   "fecha": "2026-12-18T11:52:22.785Z"
+  },
+  {
+   "clave": "francisco santolalla varas",
+   "de": "Francisco, VARAS SANTOLALLA",
+   "a": "Francisco De Asis, VARAS SANTOLALLA",
+   "fecha": "2026-12-18T11:52:28.570Z"
+  },
+  {
+   "clave": "abadiano antonio",
+   "de": "Antonio, ABADIANO",
+   "a": "Antonio ABADIANO VENTURA",
+   "fecha": "2026-12-18T11:52:31.437Z"
+  },
+  {
+   "clave": "andres ferrer martin",
+   "de": "MARTÍN FERRER, Andrés",
+   "a": "Andres arcadio, MARTIN FERRER",
+   "fecha": "2026-12-18T11:52:34.823Z"
+  },
+  {
+   "clave": "aguilella amparo sol",
+   "de": "Amparo, AGUILELLA SOL",
+   "a": "AGUILELLA SOL, María Amparo",
+   "fecha": "2026-12-18T11:52:43.583Z"
+  },
+  {
+   "clave": "barbara linares rodriguez",
+   "de": "LINARES RODRIGUEZ, Barbara",
+   "a": "Barbara, LLINARES RODRIGUEZ",
+   "fecha": "2026-12-18T11:52:48.175Z"
+  },
+  {
+   "clave": "bernard jean paul",
+   "de": "Jean Paul, BERNARD",
+   "a": "Jean Paul Bernard, TRITHARD GODFROY",
+   "fecha": "2026-12-18T11:52:51.116Z"
+  },
+  {
+   "clave": "bernard godfoy jean paul trithard",
+   "de": "Jean Paul Bernard, TRITHARD GODFOY",
+   "a": "Jean Paul Bernard, TRITHARD GODFROY",
+   "fecha": "2026-12-18T11:53:04.776Z"
+  },
+  {
+   "clave": "panach saez tamar",
+   "de": "SAEZ PANACH, *Tamar",
+   "a": "Tamara, SAEZ PANACH",
+   "fecha": "2026-12-18T11:53:07.633Z"
+  },
+  {
+   "clave": "castell javier jose",
+   "de": "JAVIER CASTELL, *Jose",
+   "a": "Jose Javier, CASTELL FRAILE",
+   "fecha": "2026-12-18T11:53:09.882Z"
+  },
+  {
+   "clave": "alvarez angel",
+   "de": "Ángel, ÁLVAREZ",
+   "a": "Angel, ALVAREZ MESILLA",
+   "fecha": "2026-12-18T11:53:11.711Z"
+  },
+  {
+   "clave": "gallardo jesus torrecillas",
+   "de": "GALLARDO TORRECILLAS, *Jesús",
+   "a": "Jesus GALLARDO TORRECILLA",
+   "fecha": "2026-12-18T11:53:14.611Z"
+  },
+  {
+   "clave": "aroa fernandes santana",
+   "de": "Aroa, SANTANA FERNANDES",
+   "a": "Aroa, SANTANA FERNÁNDEZ",
+   "fecha": "2026-12-18T11:53:19.592Z"
+  },
+  {
+   "clave": "esteva guillem",
+   "de": "Guillem, ESTEVA",
+   "a": "Guillem, ESTEVA SUREDA",
+   "fecha": "2026-12-18T11:53:23.202Z"
+  },
+  {
+   "clave": "marc vilas",
+   "de": "Marc, VILAS",
+   "a": "Marc, VILAS CARRASCOSA",
+   "fecha": "2026-12-18T11:53:25.033Z"
+  },
+  {
+   "clave": "alvaro labairu",
+   "de": "Álvaro, LABAIRU",
+   "a": "Alvaro LABAIRU SALAS",
+   "fecha": "2026-12-18T11:53:26.595Z"
+  },
+  {
+   "clave": "alejando sanchez vargas",
+   "de": "VARGAS SÁNCHEZ, Alejando",
+   "a": "VARGAS SÁNCHEZ, Alejandro",
+   "fecha": "2026-12-18T11:53:29.075Z"
+  },
+  {
+   "clave": "gorka rubio",
+   "de": "Gorka, RUBIO",
+   "a": "RUBIO ITURRIA, Gorka",
+   "fecha": "2026-12-18T11:53:31.210Z"
+  },
+  {
+   "clave": "marcos mora victoria",
+   "de": "Victoria, MORA MARCOS",
+   "a": "Victoria Maria MORA MARCOS",
+   "fecha": "2026-12-18T11:54:39.466Z"
+  },
+  {
+   "clave": "alonso de diego javier",
+   "de": "Javier, DE DIEGO ALONSO",
+   "a": "Javier DIEGO ALONSO",
+   "fecha": "2026-12-18T11:54:44.990Z"
+  },
+  {
+   "clave": "aparicio carus julia",
+   "de": "Julia, APARICIO CARUS",
+   "a": "Julieta, APARICIO CARUS",
+   "fecha": "2026-12-18T11:54:48.721Z"
+  },
+  {
+   "clave": "cabot marc",
+   "de": "Marc, CABOT",
+   "a": "Marc CABOT MOLINA",
+   "fecha": "2026-12-18T11:54:51.156Z"
+  },
+  {
+   "clave": "perez quereda",
+   "de": "PÉREZ QUEREDA, *.",
+   "a": "PEREZ QUEREDA, Lian Kaiying",
+   "fecha": "2026-12-18T11:54:55.137Z"
+  },
+  {
+   "clave": "francisco hernandez",
+   "de": "Francisco, HERNÁNDEZ",
+   "a": "Francisco Javier HERNANDEZ VILLALVILLA",
+   "fecha": "2026-12-18T11:54:58.125Z"
+  },
+  {
+   "clave": "francisco hernandez villalvilla",
+   "de": "Francisco, HERNANDEZ VILLALVILLA",
+   "a": "Francisco Javier HERNANDEZ VILLALVILLA",
+   "fecha": "2026-12-18T11:55:03.533Z"
+  },
+  {
+   "clave": "blanco daniel eloi llado",
+   "de": "Daniel Eloi, BLANCO LLADÓ",
+   "a": "Daniel Eloy BLANCO LLADÓ",
+   "fecha": "2026-12-18T11:55:08.114Z"
+  },
+  {
+   "clave": "diaz gazqueiz maria",
+   "de": "DIAZ GAZQUEIZ, Maria",
+   "a": "Maria, DÍAZ GAZQUEZ",
+   "fecha": "2026-12-18T11:55:15.570Z"
+  },
+  {
+   "clave": "d de la madrid pavon sanchez",
+   "de": "D., PAVÓN SANCHEZ DE LA MADRID",
+   "a": "D., PAVON SANCHEZ DE LAMADRID",
+   "fecha": "2026-12-18T11:55:21.474Z"
+  },
+  {
+   "clave": "de lamadrid pavon sanchez",
+   "de": "., PAVON SANCHEZ DE LAMADRID",
+   "a": "D., PAVON SANCHEZ DE LAMADRID",
+   "fecha": "2026-12-18T11:55:25.810Z"
+  },
+  {
+   "clave": "adell iker pitrach",
+   "de": "ADELL PITRACH, Iker",
+   "a": "Iker, ADELL PITARCH",
+   "fecha": "2026-12-18T11:55:38.154Z"
+  },
+  {
+   "clave": "alonso carvallo lucia",
+   "de": "CARVALLO ALONSO, Lucía",
+   "a": "Lucia CARBALLO ALONSO",
+   "fecha": "2026-12-18T11:55:41.390Z"
+  },
+  {
+   "clave": "inaki larraneta",
+   "de": "Iñaki, LARRAÑETA",
+   "a": "Iñaki LARRAÑETA VICENTE",
+   "fecha": "2026-12-18T11:55:43.744Z"
+  },
+  {
+   "clave": "arroyo vasquez",
+   "de": "VASQUEZ ARROYO, *.",
+   "a": "VASQUEZ ARROYO, Michelle Stefania",
+   "fecha": "2026-12-18T11:55:46.533Z"
+  },
+  {
+   "clave": "arroyo michelle vasquez",
+   "de": "VASQUEZ ARROYO, Michelle",
+   "a": "VASQUEZ ARROYO, Michelle Stefania",
+   "fecha": "2026-12-18T11:55:49.099Z"
+  },
+  {
+   "clave": "gomez lopez manuel trinicad",
+   "de": "GÓMEZ LÓPEZ, Manuel Trinicad",
+   "a": "GÓMEZ LÓPEZ, Manuel Trinidad",
+   "fecha": "2026-12-18T11:55:53.641Z"
+  },
+  {
+   "clave": "azulgaray eduardo ludena",
+   "de": "Ludeña Azulgaray, EDUARDO",
+   "a": "Eduardo LUDEÑA ALZUGARAY",
+   "fecha": "2026-12-18T11:55:59.111Z"
+  },
+  {
+   "clave": "benet garcia xavi",
+   "de": "BENET GARCÍA, *Xavi",
+   "a": "BENET GARCÍA, Xavier",
+   "fecha": "2026-12-18T11:56:02.549Z"
+  },
+  {
+   "clave": "benslaiman gomez ismael",
+   "de": "GÓMEZ BENSLAIMAN, *Ismael",
+   "a": "GÓMEZ BENSLAIM, Ismael",
+   "fecha": "2026-12-18T11:56:05.993Z"
+  },
+  {
+   "clave": "andrea hermoso",
+   "de": "Andrea, HERMOSO",
+   "a": "Andrea HERMOSO ARMENDÁRIZ",
+   "fecha": "2026-12-18T11:56:08.933Z"
+  },
+  {
+   "clave": "consentino francisco villanueva",
+   "de": "Francisco CONSENTINO VILLANUEVA",
+   "a": "Francisco J., CONSENTINO VILLANUEVA",
+   "fecha": "2026-12-18T11:56:12.665Z"
+  },
+  {
+   "clave": "belmonte garcia",
+   "de": "GARCIA BELMONTE, *.",
+   "a": "Yulia candelaria, GARCÍA BELMONTE",
+   "fecha": "2026-12-18T11:56:15.230Z"
+  },
+  {
+   "clave": "pchelintsev vlacheslav",
+   "de": "Vlacheslav, PCHELINTSEV",
+   "a": "PCHELINTSEV, Viacheslav",
+   "fecha": "2026-12-18T11:56:18.809Z"
+  },
+  {
+   "clave": "jose luna maria",
+   "de": "LUNA, José María",
+   "a": "José María, LUNA VALVERDE",
+   "fecha": "2026-12-18T11:56:22.093Z"
+  },
+  {
+   "clave": "alvarez patricia",
+   "de": "Patricia, ALVAREZ",
+   "a": "ALVAREZ LOPEZ, *Patricia",
+   "fecha": "2026-12-18T11:56:25.314Z"
+  },
+  {
+   "clave": "bredoux marc",
+   "de": "Marc, BREDOUX",
+   "a": "Marc, BREDOUX SÁNCHEZ",
+   "fecha": "2026-12-18T11:56:28.656Z"
+  },
+  {
+   "clave": "angela ruiz",
+   "de": "RUIZ, Angela",
+   "a": "RUIZ NAVARRO, Ángela",
+   "fecha": "2026-12-18T11:56:31.336Z"
+  },
+  {
+   "clave": "jong mena ming saez",
+   "de": "Jong Ming, SAEZ MENA",
+   "a": "Jon ming, SAEZ MENA",
+   "fecha": "2026-12-18T11:56:37.937Z"
+  },
+  {
+   "clave": "alexis munoz",
+   "de": "Alexis, MUÑOZ",
+   "a": "Alexis, MUÑOZ ALBALADEJO",
+   "fecha": "2026-12-18T11:56:40.465Z"
+  },
+  {
+   "clave": "de i lamadrid oneale sanchez",
+   "de": "I., SÁNCHEZ DE LAMADRID ONEALE",
+   "a": "I., SANCHEZ DE LAMADRID O NEALE",
+   "fecha": "2026-12-18T11:56:47.415Z"
+  },
+  {
+   "clave": "ivan serano toledo",
+   "de": "TOLEDO SERANO, Ivan",
+   "a": "TOLEDO SERRANO, Iván",
+   "fecha": "2026-12-18T11:56:53.662Z"
+  },
+  {
+   "clave": "jorge portales villaobos",
+   "de": "VILLAOBOS PORTALES, Jorge",
+   "a": "VILLALOBOS PORTALES, Jorge",
+   "fecha": "2026-12-18T11:56:58.842Z"
+  },
+  {
+   "clave": "antolin serna vanesa",
+   "de": "ANTOLIN SERNA, Vanesa",
+   "a": "Vanessa, ANTOLIN SERNA",
+   "fecha": "2026-12-18T11:57:03.181Z"
+  },
+  {
+   "clave": "adrian orgaz sanchez",
+   "de": "Adrian ORGAZ SANCHEZ",
+   "a": "Adrián, ORGAZ SÁNCHEZ-DE LA POZA",
+   "fecha": "2026-12-18T11:57:12.101Z"
+  },
+  {
+   "clave": "francisco jimenez",
+   "de": "Francisco, JIMENEZ",
+   "a": "Francisco Jose, JIMENEZ GARCIA",
+   "fecha": "2026-12-18T11:57:14.481Z"
+  },
+  {
+   "clave": "gomez sanchez",
+   "de": "GÓMEZ SÁNCHEZ, *.",
+   "a": "GÓMEZ SÁNCHEZ, J.",
+   "fecha": "2026-12-18T11:57:16.701Z"
+  },
+  {
+   "clave": "bobadilla de fernandez kai",
+   "de": "Kai, FERNANDEZ DE BOBADILLA",
+   "a": "Kai FERNANDEZ DE BOBADILLA RAMOS",
+   "fecha": "2026-12-18T11:57:19.840Z"
+  },
+  {
+   "clave": "gonzalez pablo paniagua",
+   "de": "Pablo PANIAGUA GONZÁLEZ",
+   "a": "Pablo J., PANIAGUA GONZALEZ",
+   "fecha": "2026-12-18T11:57:23.340Z"
+  },
+  {
+   "clave": "santamaria vilaplana",
+   "de": "SANTAMARÍA VILAPLANA, *.",
+   "a": "SANTAMARÍA VILAPLANA, E.",
+   "fecha": "2026-12-18T11:57:25.965Z"
+  },
+  {
+   "clave": "claramonte pallares",
+   "de": "CLARAMONTE PALLARES, *.",
+   "a": "CLARAMONTE PALLARES, D.",
+   "fecha": "2026-12-18T11:57:28.838Z"
   }
  ],
- "clubs": [],
+ "clubs": [
+  {
+   "clave": "barcelona",
+   "de": "BARCELONA",
+   "a": "CN Barcelona",
+   "fecha": "2026-12-18T11:57:34.853Z"
+  },
+  {
+   "clave": "mareastur",
+   "de": "MAREASTUR",
+   "a": "CD Mareastur",
+   "fecha": "2026-12-18T11:57:36.885Z"
+  },
+  {
+   "clave": "fusion",
+   "de": "FUSION",
+   "a": "CD Fusion",
+   "fecha": "2026-12-18T11:57:38.143Z"
+  },
+  {
+   "clave": "aquatic campanar",
+   "de": "Aquatic Campanar",
+   "a": "CD Aquatic Campanar",
+   "fecha": "2026-12-18T11:57:39.364Z"
+  },
+  {
+   "clave": "pozuelo",
+   "de": "POZUELO",
+   "a": "CN Pozuelo",
+   "fecha": "2026-12-18T11:57:40.966Z"
+  },
+  {
+   "clave": "cn apascovi",
+   "de": "CN Apascovi",
+   "a": "Apascovi",
+   "fecha": "2026-12-18T11:57:43.979Z"
+  },
+  {
+   "clave": "cn al andalus sevilla",
+   "de": "CN Al Andalus Sevilla",
+   "a": "CD Al Andalus Sevilla",
+   "fecha": "2026-12-18T11:57:46.882Z"
+  },
+  {
+   "clave": "club adaponda",
+   "de": "Club Adaponda",
+   "a": "Adaponda",
+   "fecha": "2026-12-18T11:57:48.292Z"
+  },
+  {
+   "clave": "club natacion mediterraneo valencia",
+   "de": "Club Natación Mediterráneo Valencia",
+   "a": "CN Mediterraneo Valencia",
+   "fecha": "2026-12-18T11:57:50.565Z"
+  },
+  {
+   "clave": "a la par",
+   "de": "A La Par",
+   "a": "CD a la Par",
+   "fecha": "2026-12-18T11:57:53.202Z"
+  },
+  {
+   "clave": "valdepenas",
+   "de": "VALDEPEÑAS",
+   "a": "CN Valdepeñas",
+   "fecha": "2026-12-18T11:57:55.725Z"
+  },
+  {
+   "clave": "mijas",
+   "de": "MIJAS",
+   "a": "CN Mijas",
+   "fecha": "2026-12-18T11:57:57.194Z"
+  },
+  {
+   "clave": "club natacion adaptada alicante",
+   "de": "Club Natación Adaptada Alicante",
+   "a": "CN Adaptada Alicante",
+   "fecha": "2026-12-18T11:58:00.447Z"
+  },
+  {
+   "clave": "paralimpico puertollano",
+   "de": "Paralimpico Puertollano",
+   "a": "Club Paralimpico Puertollano",
+   "fecha": "2026-12-18T11:58:08.333Z"
+  },
+  {
+   "clave": "fusio cd fusion",
+   "de": "FUSIO - CD Fusion",
+   "a": "CD Fusion CD Fusion",
+   "fecha": "2026-12-18T11:58:17.207Z"
+  },
+  {
+   "clave": "torrelago",
+   "de": "TORRELAGO",
+   "a": "CN Torrelago",
+   "fecha": "2026-12-18T11:58:19.217Z"
+  },
+  {
+   "clave": "venatoria",
+   "de": "VENATORIA",
+   "a": "CD La Venatoria",
+   "fecha": "2026-12-18T11:58:20.814Z"
+  },
+  {
+   "clave": "cn cuenca",
+   "de": "CN Cuenca",
+   "a": "Natacion Cuenca",
+   "fecha": "2026-12-18T11:58:26.865Z"
+  },
+  {
+   "clave": "murcia",
+   "de": "Murcia",
+   "a": "Club Natación Adaptada De Murcia",
+   "fecha": "2026-12-18T11:58:28.656Z"
+  },
+  {
+   "clave": "mundo azul",
+   "de": "mundo azul",
+   "a": "CD Mundo Azul",
+   "fecha": "2026-12-18T11:58:33.737Z"
+  },
+  {
+   "clave": "barracudas torrent",
+   "de": "Barracudas Torrent",
+   "a": "CN Barracudas Torrent",
+   "fecha": "2026-12-18T11:58:56.761Z"
+  },
+  {
+   "clave": "maria auxiliadora",
+   "de": "Maria Auxiliadora",
+   "a": "CD Maria Auxiliadora",
+   "fecha": "2026-12-18T11:59:01.128Z"
+  },
+  {
+   "clave": "cn pozuelo cn pozuelo",
+   "de": "CN Pozuelo CN Pozuelo",
+   "a": "POZUELO - CN Pozuelo",
+   "fecha": "2026-12-18T11:59:08.735Z"
+  },
+  {
+   "clave": "club cada torrevieja",
+   "de": "Club CADA Torrevieja",
+   "a": "CADA Torrevieja",
+   "fecha": "2026-12-18T11:59:20.030Z"
+  },
+  {
+   "clave": "ardoi cn ik",
+   "de": "Ardoi Cn-Ik",
+   "a": "Ardoi C.N.I.K",
+   "fecha": "2026-12-18T11:59:23.629Z"
+  },
+  {
+   "clave": "ad rivas natacion",
+   "de": "Ad Rivas Natacion",
+   "a": "AD Rivas",
+   "fecha": "2026-12-18T11:59:26.770Z"
+  },
+  {
+   "clave": "cdn roquetas de mar",
+   "de": "CDN Roquetas De Mar",
+   "a": "CDNW Roquetas De Mar",
+   "fecha": "2026-12-18T11:59:29.675Z"
+  },
+  {
+   "clave": "lapar a la par",
+   "de": "LAPAR - A La Par",
+   "a": "ALAPAR - A La Par",
+   "fecha": "2026-12-18T11:59:34.144Z"
+  },
+  {
+   "clave": "liceo",
+   "de": "LICEO",
+   "a": "CN Liceo",
+   "fecha": "2026-12-18T11:59:35.702Z"
+  },
+  {
+   "clave": "xativa",
+   "de": "Xativa",
+   "a": "CN Xativa",
+   "fecha": "2026-12-18T11:59:38.711Z"
+  },
+  {
+   "clave": "cd nadapta sevilla",
+   "de": "CD Nadapta Sevilla",
+   "a": "Nadapta Sevilla",
+   "fecha": "2026-12-18T11:59:41.883Z"
+  },
+  {
+   "clave": "cd nadapt sevilla",
+   "de": "CD Nadapt Sevilla",
+   "a": "Nadapta Sevilla",
+   "fecha": "2026-12-18T11:59:44.803Z"
+  },
+  {
+   "clave": "club deportivo milenio",
+   "de": "Club Deportivo Milenio",
+   "a": "CD Milenio",
+   "fecha": "2026-12-18T11:59:47.063Z"
+  },
+  {
+   "clave": "cd mareastur cd mareastur",
+   "de": "CD Mareastur CD Mareastur",
+   "a": "MAREASTUR - CD Mareastur",
+   "fecha": "2026-12-18T11:59:50.144Z"
+  },
+  {
+   "clave": "cd estela cd estela",
+   "de": "CD Estela CD Estela",
+   "a": "ESTEL - CD Estela",
+   "fecha": "2026-12-18T11:59:51.853Z"
+  },
+  {
+   "clave": "impulso",
+   "de": "IMPULSO",
+   "a": "CD Impulso",
+   "fecha": "2026-12-18T11:59:53.088Z"
+  },
+  {
+   "clave": "cada",
+   "de": "Cada",
+   "a": "Club CADA",
+   "fecha": "2026-12-18T11:59:57.295Z"
+  },
+  {
+   "clave": "cd fusion 1 cd fusion",
+   "de": "CD Fusion 1 CD Fusion",
+   "a": "FUSION 1 FUSION",
+   "fecha": "2026-12-18T12:00:04.954Z"
+  },
+  {
+   "clave": "cn pozuelo 1 cn pozuelo",
+   "de": "CN Pozuelo 1 CN Pozuelo",
+   "a": "POZUELO 1 POZUELO",
+   "fecha": "2026-12-18T12:00:06.530Z"
+  },
+  {
+   "clave": "judizmendi",
+   "de": "JUDIZMENDI",
+   "a": "CN Judizmendi",
+   "fecha": "2026-12-18T12:00:09.155Z"
+  },
+  {
+   "clave": "club natacion delfin",
+   "de": "Club Natacion Delfin",
+   "a": "CN Delfín",
+   "fecha": "2026-12-18T12:00:15.851Z"
+  },
+  {
+   "clave": "cn valdepenas cn valdepenas",
+   "de": "CN Valdepeñas CN Valdepeñas",
+   "a": "VALDEPEÑAS - Valdepeñas",
+   "fecha": "2026-12-18T12:00:18.025Z"
+  },
+  {
+   "clave": "cn ardoi",
+   "de": "Cn Ardoi",
+   "a": "CD Ardoi",
+   "fecha": "2026-12-18T12:00:21.459Z"
+  },
+  {
+   "clave": "club deportivo aspajunide",
+   "de": "Club Deportivo Aspajunide",
+   "a": "CD Aspajunide",
+   "fecha": "2026-12-18T12:00:23.147Z"
+  },
+  {
+   "clave": "cd mareastur 1 cd mareastur",
+   "de": "CD Mareastur 1 CD Mareastur",
+   "a": "MAREASTUR 1 MAREASTUR",
+   "fecha": "2026-12-18T12:00:24.550Z"
+  }
+ ],
  "competiciones": [],
- "descartes": []
+ "descartes": [
+  "nadador|chofles davinia morano|chofles davinia moranp",
+  "club|fecpc|fedpc",
+  "club|feddf|fmddf",
+  "club|san gines s14 san gines|san gines s15 san gines",
+  "club|sad delfines siglo xxi s14 sad delfines siglo xxi|sad delfines siglo xxi s15 sad delfines siglo xxi",
+  "club|equipo a equipo a|equipo e equipo e",
+  "club|equipo a equipo a|equipo d equipo d",
+  "club|equipo a equipo a|equipo c equipo c",
+  "club|equipo d equipo d|equipo e equipo e",
+  "club|equipo c equipo c|equipo e equipo e",
+  "club|equipo c equipo c|equipo d equipo d"
+ ]
 }
